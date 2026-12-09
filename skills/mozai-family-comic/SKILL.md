@@ -1,0 +1,76 @@
+---
+name: mozai-family-comic
+description: >-
+  Creates multi-platform parenting and family education comic stories starring Mozai (墨仔) and the Ink-Drop Family (墨仔一家). Use this skill whenever the user asks to create a Mozai comic episode, brainstorm parenting comic topics, write story scripts, design storyboards, or generate 3D Pixar-style comic panels for Douyin (抖音图文), Xiaohongshu (小红书), WeChat Image Messages (小绿书), or WeChat Official Accounts (公众号). Follows a strict 4-stage pipeline: Topic Selection -> Story & Multi-Platform Copy -> Storyboard & Prompts -> Image Generation.
+---
+
+# 墨仔一家 · 全家爱看亲子教育漫画创作流
+
+本技能以**“墨仔（墨仔一家）”**为核心 IP，打造兼顾**孩子爱看（趣味萌感）+ 爸妈共鸣（育儿痛点/干货）+ 长辈会心一笑（隔代温情）**的爆款亲子教育漫画，一键适配**小红书、微信小绿书、抖音图文、微信公众号**四大平台。
+
+创作前请先按需查阅：
+- 角色设定与 3D 视觉锚点：[ip-bible.md](./references/ip-bible.md)
+- 对标赛道爆款方法论与平台规格：[viral-playbook.md](./references/viral-playbook.md)
+- 心理学双引擎创作框架（传播心理 + 亲子心理）：[psychology-framework.md](./references/psychology-framework.md)
+- 官方角色全家福参考图：`resources/mozai-family-ref.jpg`
+
+---
+
+## 标准四步工作流（严格按顺序推进）
+
+除非用户明确要求“全自动直接出完”，否则每完成一个核心阶段可简要向用户确认方向，确保每集故事都有新意、不撞梗。
+
+### 第一步：爆款选题策划（Topic Selection）
+
+1. **实时检索/对标（可选但推荐）**：
+   - 如需结合当下热点（如开学季、寒暑假、换季、近期热议育儿话题），先使用 `search_web` 检索近期小红书/抖音亲子教育爆款话题或对标 IP（如肥志、牛妈彭小蹦、粥悦悦）的同赛道高赞切入点。
+2. **从五大选题矩阵中轮换切入**（详见 [viral-playbook.md](./references/viral-playbook.md)）：
+   - 鸡飞狗跳日常 / 隔代育儿碰撞 / 二胎兄妹名场面 / 童言无忌科普脑洞 / 情绪自愈与高质量陪伴。
+3. **输出 3 个备选选题方案**，每个方案包含：
+   - **暂定爆款标题**（带情绪钩子或反差感，符合 System 1 低负荷抓眼原则）
+   - **心理学双引擎设计**（参考 [psychology-framework.md](./references/psychology-framework.md)）：
+     - *传播心理机制*：用的是叙事传输、情绪重构还是群体归属？（必须通过“不贩卖焦虑、不制造恶意对立”的绿灯检验）
+     - *亲子心理内核*：本集暗含的儿童/家庭心理学知识点（如破裂与修复、情绪命名、有限选择权、隔代高情商沟通等）
+   - **出场角色**（明确从墨仔、墨妹、墨爸、墨妈、墨爷爷、墨奶奶中选角）
+   - **故事一句话反转**（起承转合中的“转”是什么）
+4. 等待用户选定 1 个选题（若用户未指定或要求直接创作，默认选最具爆款潜力的方案 1）。
+
+---
+
+### 第二步：正文剧本与多平台文案（Story & Copy）
+
+围绕选定选题，运用**叙事传输（用故事代替说教）**与**情绪重构（先接住痛点再温柔反转）**，撰写**“痛点开篇 → 喜剧放大 → 温情反转/心理干货落地 → 互动彩蛋”**的完整故事，要求**口语化、有生活烟火气、去 AI 味、不掉书袋**（心理学原理留在构思里，台前只给自然好懂的生活对话与一句可落地的“微动作”）。
+
+输出结构：
+1. **核心故事分幕梗概**（4–8 幕，每幕写清画面发生的动作、人物对话和旁白，对话要短小精悍、适合气泡排版）。
+2. **多平台适配文案包**：
+   - **小红书 / 微信小绿书**：吸睛标题（≤20字）+ 短正文（100–200字，带 Emoji 和真实生活感）+ 评论区互动提问 + 5–8 个精准标签（如 `#墨仔一家` `#亲子漫画` `#育儿日常`）。
+   - **抖音图文**：前 3 秒钩子首图文案 + 轻快有节奏的翻页短句 + 适配 BGM 情绪建议。
+   - **微信公众号**：头条/次条标题备选（3个）+ 正文导语与结尾“墨妈/墨爸育儿小记”（150–300字暖心升华，如需排版 HTML 可提示配合 `gzh-design` 技能）。
+
+---
+
+### 第三步：逐格分镜与生图提示词（Storyboard & Prompts）
+
+遵循 `yaxeen/storytelling-skills` 的 **Carousel Slide Map** 与**一格一念头（2 秒扫读）**原则，将故事拆解为 **4–8 张竖版漫画卡片**（推荐 **6 张**：`Slide 1 Hook 首图` + `Slide 2 Stakes 冲突铺垫` + `Slide 3–5 剧情升级与预期反转` + `Slide 6 Payoff 首尾呼应与互动结尾`）。采用“一套核心漫画 + 平台微调层”策略，无需为不同平台重画多套图。
+
+以结构化表格或分镜卡输出每一格（Panel 1 ~ Panel N）：
+- **景别与构图**：远景 / 全景 / 中景 / 特写 / 对半对比。
+- **出场角色与精确特征**：必须严格核对 [ip-bible.md](./references/ip-bible.md) 中的头顶叶子/花朵/蝴蝶结、眼镜、领带、围裙、披肩、围兜等标志性配饰，**严禁张冠李戴**。
+- **画面大字 / 气泡对白**：直接给出要渲染或后期排版的中文台词（每格不超过 2 句，保证手机端清晰可读）。
+- **生图提示词（中英双语）**：
+  - 必须包含全局 **3D Pixar 风格锚点** + **出场角色的精确英文外观锚点** + **动作表情、光影与场景** + **目标比例**（小红书/小绿书用 `3:4`，抖音全屏可用 `9:16`）。
+
+---
+
+### 第四步：出图与成片交付（Image Generation & Delivery）
+
+1. **视觉一致性策略**：
+   - 调用 `image-generator` 子智能体逐张（或分批）生成漫画分镜图时，**务必将 `resources/mozai-family-ref.jpg` 作为参考图传入**（若子智能体需要可读路径，先将其复制到对话 Artifact 目录的规范位置或明确传递图像路径），并在提示词中锁定每个墨滴角色的外观特征。
+   - 若用户希望自己用即梦 / Midjourney 出图，则直接提供可直接复制的完整提示词包与排版尺寸指南。
+2. **文件归档规范**：
+   - 在当前工作区下建立单集文件夹：`episodes/EP<编号>_<简短主题>/`
+   - 保存 `01_选题与文案.md`、`02_分镜脚本与提示词.md` 以及生成的分镜图片 `panel_01.png` ~ `panel_0N.png`。
+3. **质检清单**：
+   - 墨仔头顶是**两片绿叶**（无衣服）；墨妹有**粉色蝴蝶结+黄白围兜**；墨爸有**天蓝领带**；墨妈有**白花+白围裙**；墨爷爷**金黄叶+金丝眼镜+拐杖**；墨奶奶**金黄芽粉花+金丝眼镜+粉披肩**。
+   - 封面核心主体与文字处于画面中央安全区，避免被公众号/小绿书裁切。

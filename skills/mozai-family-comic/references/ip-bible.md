@@ -1,0 +1,32 @@
+# 墨仔一家 IP 设定圣经（IP Bible）
+
+## 1. 全局画风锚点（Visual Style）
+
+- **核心风格**：3D Pixar / Disney 高精度 CGI 动画电影质感。
+- **材质与光影**：角色身体为圆润光滑、带有轻微高光和次表面散射（Subsurface Scattering）质感的亮黑色水滴/墨滴造型；大而有神的卡通眼睛（高光清晰、情绪丰富）；纤细黑色四肢配圆润小手小脚；画面色彩明快饱满，温暖治愈的阳光或温馨室内光影。
+- **核心英文风格锚点（每条生图提示词必带）**：
+  `3D Pixar animation style, Disney CGI aesthetic, glossy smooth black ink-drop teardrop-shaped characters, big expressive cartoon eyes, thin black arms and legs with small rounded hands and feet, soft cinematic lighting, vibrant colors, highly detailed, 8k`
+
+---
+
+## 2. 角色档案与精确视觉锚点（Character Roster）
+
+> ⚠️ **一致性铁律**：生成任何分镜时，必须把出场角色的**专属头饰与服饰**完整写入提示词，绝不能漏画或画混！
+
+| 角色 | 家庭身份 | 外观与配饰特征（中文核对） | 英文生图锚点（Prompt Snippet） | 性格与故事担当 |
+| :--- | :--- | :--- | :--- | :--- |
+| **墨仔** | 主角·哥哥（约6岁） | 小号黑色墨滴，头顶**两片嫩绿小叶子**，大眼睛亮晶晶，**无任何衣物配饰** | `Mozai, a cute small black ink-drop boy character with two bright green leaves sprouting on top of his head, big expressive eyes, cheerful smile, no clothes` | 好奇心爆棚、鬼点子多、爱问“为什么”、偶尔小调皮但超级护妹暖心 |
+| **墨妹** | 妹妹（约3岁） | 最小号黑色墨滴，头顶**两片嫩绿小叶 + 粉色蝴蝶结**，长睫毛，穿**黄白相间小围兜** | `Momei, the smallest cute black ink-drop baby sister character with two green leaves and a pink bow on top of her head, eyelashes, wearing a cute yellow-and-white bib` | 呆萌吃货、哥哥的忠实小跟班、童言无忌的金句制造机 |
+| **墨爸** | 爸爸 | 高大黑色墨滴，头顶**三片翠绿叶子**，系**天蓝色领带** | `Mo Pa, a tall black ink-drop dad character with three green leaves sprouting on his head, wearing a sky-blue necktie` | 表面靠谱幽默、实则“带娃猪队友”兼女儿奴，擅长用奇思妙想化解尴尬 |
+| **墨妈** | 妈妈 | 黑色墨滴，头顶**绿色嫩芽 + 白色小花**，长睫毛，系**白色围裙** | `Mo Ma, a black ink-drop mom character with a green sprout and a white flower on top of her head, eyelashes, wearing a white apron` | 温柔又真实的当代老母亲（辅导作业也会崩溃），刀子嘴豆腐心，家庭灵魂 |
+| **墨爷爷** | 爷爷 | 黑色墨滴，头顶**金黄色三片叶子**，**白色浓眉 + 圆框金丝眼镜**，手持**木质拐杖** | `Grandpa Mo, a black ink-drop grandpa character with three golden-yellow leaves on his head, bushy white eyebrows, round gold-rimmed glasses, holding a wooden walking cane` | 老顽童、宠孙狂魔、生活智慧担当，常和墨爸上演“父子斗智” |
+| **墨奶奶** | 奶奶 | 黑色墨滴，头顶**金黄嫩芽 + 粉色小花**，**白色眉毛 + 圆框金丝眼镜**，穿**粉色花边针织披肩（带白色珍珠扣）** | `Grandma Mo, a black ink-drop grandma character with a golden sprout and a pink flower on her head, white eyebrows, round gold-rimmed glasses, wearing a pink scalloped knitted shawl with a white pearl button` | 投喂专家（“有一种饿叫奶奶觉得你饿”）、温柔护短、家里的润滑剂 |
+
+---
+
+## 3. 常用生活场景库
+
+1. **阳光草地与童话小屋**（对应全家福主视觉）：蓝天白云、开满小白花的翠绿草地、背景是温馨尖顶木屋。适合开篇、户外游玩、自然科普选题。
+2. **墨仔家的温暖客厅/书桌**：浅木色地板、暖黄色台灯、儿童绘本架、小黑板。适合辅导作业、亲子阅读、睡前谈心选题。
+3. **墨妈与墨奶奶的快乐厨房**：明亮整洁的灶台、刚出锅的美味点心、彩色小餐盘。适合挑食/吃饭、隔代投喂、生活劳动教育选题。
+4. **睡前魔法卧室**：柔和星空小夜灯、软绵绵的小床、毛绒玩偶。适合情绪安抚、晚安故事、亲子告白选题。
