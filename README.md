@@ -35,18 +35,17 @@
 
 ---
 
-## 三、 心理学双引擎（融合 GitHub 开源技能）
+## 三、 心理学双引擎与强依赖架构
 
-本技能在选题、叙事与分镜阶段融入了以下心理学机制（详见 [psychology-framework.md](skills/mozai-family-comic/references/psychology-framework.md)）：
+本技能将心理学作为**强制前置依赖（Hard Dependencies）**——每次执行选题策划与正文创作前，必须自动调用以下心理学技能完成校准与伦理自检（详见 [SKILL.md](skills/mozai-family-comic/SKILL.md) 与 [psychology-framework.md](skills/mozai-family-comic/references/psychology-framework.md)）：
 
-- **传播与叙事心理学**（融合 [`yaxeen/storytelling-skills`](https://github.com/yaxeen/storytelling-skills) 与认知科学）：
+- **强依赖 1：`child-family-psychology`（儿童与家庭心理学技能）** — 配套收录于 [skills/child-family-psychology/SKILL.md](skills/child-family-psychology/SKILL.md)
+  - 融合 GitHub [`rysweet/amplihack`](https://github.com/rysweet/amplihack)（`psychologist-analyst`）的**儿童分龄发展视角**（区分约 6 岁墨仔与约 3 岁墨妹）与**三代同堂家庭群体动力学**。
+  - 内置**双向亲子翻译**与五大育儿心理工具（情绪命名法、破裂与修复、正面管教、有限选择权、成长型思维）。
+- **强依赖 2：`persuasion`（认知与传播心理学）** + GitHub [`yaxeen/storytelling-skills`](https://github.com/yaxeen/storytelling-skills)
   - **六大叙事杠杆**：好奇缺口、情绪镜像、冲突引擎、公约数共鸣、预期违背、三幕结构。
   - **Carousel Slide Map**：`Slide 1 Hook` → `Slide 2 Stakes` → `Slide 3~N-1 反转推进` → `Slide N Payoff & CTA`。
-  - **绿灯伦理自检**：不贩卖育儿焦虑、不制造恶意对立。
-- **儿童发展与家庭心理学**（融合 [`rysweet/amplihack`](https://github.com/rysweet/amplihack) `psychologist-analyst`）：
-  - **分龄发展视角**：区分约 6 岁墨仔与约 3 岁墨妹的认知与情绪特征。
-  - **家庭群体动力学**：三代同堂六口之家的幽默张力与高情商隔代沟通。
-  - **育儿工具箱**：情绪命名法、破裂与修复、正面管教（和善而坚定）、有限选择权、成长型思维。
+  - **绿灯伦理自检（Disclosure Test）**：不贩卖育儿焦虑、不制造恶意对立。
 
 ---
 
@@ -58,8 +57,10 @@
 ├── assets/
 │   └── 墨仔一家.jpg                                  # 官方角色全家福参考图
 └── skills/
+    ├── child-family-psychology/
+    │   └── SKILL.md                                 # 强依赖：儿童与家庭心理学技能
     └── mozai-family-comic/
-        ├── SKILL.md                                 # 技能主工作流
+        ├── SKILL.md                                 # 技能主工作流（含强依赖门禁）
         ├── references/
         │   ├── ip-bible.md                          # 角色视觉锚点与场景库
         │   ├── viral-playbook.md                    # 爆款对标方法论与四平台尺寸规格
@@ -72,7 +73,7 @@
 
 ## 五、 快速使用
 
-将 `skills/mozai-family-comic` 复制到你的 Agent 技能目录（如 `~/.gemini/config/skills/` 或 `.agents/skills/`），然后直接对 AI 说：
+将 `skills/` 下的两个技能目录（`mozai-family-comic` 与 `child-family-psychology`）复制到你的 Agent 技能目录（如 `~/.gemini/config/skills/` 或 `.agents/skills/`），然后直接对 AI 说：
 
 - `用 mozai-family-comic 策划第一集`
 - `写一集墨仔关于辅导作业/二胎/隔代带娃的漫画`

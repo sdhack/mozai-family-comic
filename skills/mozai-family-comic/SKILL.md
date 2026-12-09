@@ -8,10 +8,23 @@ description: >-
 
 本技能以**“墨仔（墨仔一家）”**为核心 IP，打造兼顾**孩子爱看（趣味萌感）+ 爸妈共鸣（育儿痛点/干货）+ 长辈会心一笑（隔代温情）**的爆款亲子教育漫画，一键适配**小红书、微信小绿书、抖音图文、微信公众号**四大平台。
 
-创作前请先按需查阅：
+---
+
+## 强制前置依赖（Hard Dependencies — 每次出选题与正文必调）
+
+> ⚠️ **硬性执行门禁**：每次执行**第一步（选题策划）**和**第二步（正文剧本与多平台文案）**之前，**必须**先通过 `read_file` 读取并调用以下心理学技能的完整流程，未完成心理校准与自检不得交付选题或正文：
+> 1. **`persuasion`（认知与传播心理学强依赖）**：[persuasion/SKILL.md](../persuasion/SKILL.md)
+>    - 必做：受众心理四行诊断（Decision / Load / Prior / Loss）→ 选定叙事传输与情绪重构杠杆 → **Disclosure Test 绿灯伦理自检**（严禁贩卖焦虑或恶意引战）。
+> 2. **`child-family-psychology`（儿童与家庭心理学强依赖）**：[child-family-psychology/SKILL.md](../child-family-psychology/SKILL.md)
+>    - 必做：墨仔（6岁）/ 墨妹（3岁）分龄发展校准 → 双向亲子翻译 → 锚定至少 1 项科学育儿心理工具 → 台前去学术化（用“人话”和微动作落地）。
+> 3. **条件联动技能**：
+>    - 涉及长辈/隔代互动时，调用 `renqing-shigu`（[renqing-shigu-skill/SKILL.md](../renqing-shigu-skill/SKILL.md)）把关高情商表达；
+>    - 公众号/小绿书成稿润色去 AI 味时，可调用 `yunque-deai-zh`（[yunque-deai-zh/SKILL.md](../yunque-deai-zh/SKILL.md)）。
+
+创作前同时按需查阅本技能参考文档：
 - 角色设定与 3D 视觉锚点：[ip-bible.md](./references/ip-bible.md)
 - 对标赛道爆款方法论与平台规格：[viral-playbook.md](./references/viral-playbook.md)
-- 心理学双引擎创作框架（传播心理 + 亲子心理）：[psychology-framework.md](./references/psychology-framework.md)
+- 心理学双引擎创作框架（含 GitHub 叙事杠杆）：[psychology-framework.md](./references/psychology-framework.md)
 - 官方角色全家福参考图：`resources/mozai-family-ref.jpg`
 
 ---
