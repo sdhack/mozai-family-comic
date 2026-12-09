@@ -61,6 +61,8 @@
     │   └── SKILL.md                                 # 强依赖：儿童与家庭心理学技能
     └── mozai-family-comic/
         ├── SKILL.md                                 # 技能主工作流（含强依赖门禁）
+        ├── scripts/
+        │   └── ensure_dependencies.ps1              # 强依赖缺失时自动从 GitHub 下载安装
         ├── references/
         │   ├── ip-bible.md                          # 角色视觉锚点与场景库
         │   ├── viral-playbook.md                    # 爆款对标方法论与四平台尺寸规格

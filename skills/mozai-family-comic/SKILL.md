@@ -12,11 +12,13 @@ description: >-
 
 ## 强制前置依赖（Hard Dependencies — 每次出选题与正文必调）
 
-> ⚠️ **硬性执行门禁**：每次执行**第一步（选题策划）**和**第二步（正文剧本与多平台文案）**之前，**必须**先通过 `read_file` 读取并调用以下心理学技能的完整流程，未完成心理校准与自检不得交付选题或正文：
-> 1. **`persuasion`（认知与传播心理学强依赖）**：[persuasion/SKILL.md](../persuasion/SKILL.md)
->    - 必做：受众心理四行诊断（Decision / Load / Prior / Loss）→ 选定叙事传输与情绪重构杠杆 → **Disclosure Test 绿灯伦理自检**（严禁贩卖焦虑或恶意引战）。
-> 2. **`child-family-psychology`（儿童与家庭心理学强依赖）**：[child-family-psychology/SKILL.md](../child-family-psychology/SKILL.md)
->    - 必做：墨仔（6岁）/ 墨妹（3岁）分龄发展校准 → 双向亲子翻译 → 锚定至少 1 项科学育儿心理工具 → 台前去学术化（用“人话”和微动作落地）。
+> ⚠️ **硬性执行门禁**：每次执行**第一步（选题策划）**和**第二步（正文剧本与多平台文案）**之前，**必须**先检查以下强依赖技能是否存在；**若本地不存在，自动运行 [ensure_dependencies.ps1](./scripts/ensure_dependencies.ps1)（或按下方 GitHub 地址直接下载安装）**，然后再通过 `read_file` 加载并严格执行：
+>
+> | 强依赖技能 | 本地检查路径（全局 / 工作区） | 缺失时自动安装 GitHub 地址 | 必做内容 |
+> | :--- | :--- | :--- | :--- |
+> | **`persuasion`** | `~/.gemini/config/skills/persuasion/SKILL.md` | `https://github.com/atpaawej/persuasion` | 四行受众心理诊断 → 叙事传输与情绪重构 → **绿灯伦理自检** |
+> | **`child-family-psychology`** | `~/.gemini/config/skills/child-family-psychology/SKILL.md` | `https://github.com/sdhack/mozai-family-comic` (`skills/child-family-psychology`) | 墨仔(6岁)/墨妹(3岁)分龄校准 → 双向亲子翻译 → 育儿心理工具锚定 |
+>
 > 3. **条件联动技能**：
 >    - 涉及长辈/隔代互动时，调用 `renqing-shigu`（[renqing-shigu-skill/SKILL.md](../renqing-shigu-skill/SKILL.md)）把关高情商表达；
 >    - 公众号/小绿书成稿润色去 AI 味时，可调用 `yunque-deai-zh`（[yunque-deai-zh/SKILL.md](../yunque-deai-zh/SKILL.md)）。
