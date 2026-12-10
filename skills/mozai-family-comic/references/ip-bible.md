@@ -11,9 +11,9 @@
 - **每格生图提示词标准 4 段式模板（电影级 + 含顶部儿童向文案 + 防漂移安全词）**：
   ```text
   [Top Banner Text] At the top 20% clean pastel cream banner area, render bold cute rounded Chinese comic text "【顶部儿童向趣味文案，≤15字】" clearly with warm dark brown outline, never overlapping characters' head leaves or flowers.
-  [Cinematic Style & Reference] Feature-film Pixar/Disney CGI animation still, strictly matching reference image mozai-family-ref.jpg. ALL characters are cute glossy smooth black ink-drop beings with a single smooth plump teardrop silhouette (NO gourd shape, NO pinched waist, NO snowman two-segment body, NO human beings, pure ink-drop characters only), big expressive cartoon eyes and thin black arms/legs. Shot on [35mm/50mm/85mm] cinema lens, [low-angle / over-the-shoulder / shallow depth of field with foreground bokeh], volumetric lighting, rim light, subsurface scattering, 8k, aspect ratio 3:4.
+  [Cinematic Style & Reference] Feature-film Pixar/Disney CGI animation still, strictly matching reference image mozai-family-ref.jpg. ALL characters are cute glossy smooth black ink-drop beings with a single smooth plump teardrop silhouette (NO gourd shape, NO pinched waist, NO snowman two-segment body, NO human beings, pure ink-drop characters only), big expressive cartoon eyes and thin black arms/legs. Shot on [28mm/35mm] cinema lens, medium-wide framing where characters occupy only 35%-55% of the frame height with generous room environment and breathing room around them (NOT oversized close-up), volumetric lighting, rim light, subsurface scattering, 8k, aspect ratio 3:4.
   [Characters & Scale] [填入出场角色英文锚点 + 相对身高比例 + 负向防串台约束（如 Mozai: classic bare ink-drop form, NO necktie; Mo Ma/Mo Pa: NO glasses）; 严禁使用 no clothes / baby / skin 等易触发安全拦截的词汇].
-  [Scene, Action & Physics] [室内外场景锁（如 INDOOR dining room ONLY, NO outdoor grass）、昼夜光线、道具位置、角色脚踏实地的接触面、视线朝向与因果动作].
+  [Scene Anchor & Physics] [全场戏原样复用的固定 Scene Anchor（固定房间格局/窗格/墙画/桌椅桌布/光源方向 + INDOOR ONLY, NO outdoor grass）、道具位置、角色脚踏实地的接触面、视线朝向与因果动作].
   ```
 
 ---
