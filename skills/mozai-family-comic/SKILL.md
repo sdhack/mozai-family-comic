@@ -10,18 +10,23 @@ description: >-
 
 ---
 
-## 强制前置依赖（Hard Dependencies — 每次出选题与正文必调）
+## 强制前置硬依赖（Hard Dependencies — 全流程自动检查安装与必调）
 
-> ⚠️ **硬性执行门禁**：每次执行**第一步（选题策划）**和**第二步（正文剧本与多平台文案）**之前，**必须**先检查以下强依赖技能是否存在；**若本地不存在，自动运行 [ensure_dependencies.ps1](./scripts/ensure_dependencies.ps1)（或按下方 GitHub 地址直接下载安装）**，然后再通过 `read_file` 加载并严格执行：
+> ⚠️ **硬性执行门禁**：每次启动本技能进行**全流程创作（选题 / 正文 / 分镜 / 出图）**之前，**必须**先检查以下 **7 个硬依赖技能**是否全部存在；**若任意技能本地缺失，必须先运行 [ensure_dependencies.ps1](./scripts/ensure_dependencies.ps1) 自动从 GitHub 下载安装**，然后再通过 `read_file` 加载并让它们参与对应环节的创作与自检：
 >
-> | 强依赖技能 | 本地检查路径（全局 / 工作区） | 缺失时自动安装 GitHub 地址 | 必做内容 |
-> | :--- | :--- | :--- | :--- |
-> | **`persuasion`** | `~/.gemini/config/skills/persuasion/SKILL.md` | `https://github.com/atpaawej/persuasion` | 四行受众心理诊断 → 叙事传输与情绪重构 → **绿灯伦理自检** |
-> | **`child-family-psychology`** | `~/.gemini/config/skills/child-family-psychology/SKILL.md` | `https://github.com/sdhack/mozai-family-comic` (`skills/child-family-psychology`) | 墨仔(6岁)/墨妹(3岁)分龄校准 → 双向亲子翻译 → 育儿心理工具锚定 |
+> | 强依赖技能 | 缺失时自动安装 GitHub 地址 | 参与全流程的职责 |
+> | :--- | :--- | :--- |
+> | **`persuasion`** | `https://github.com/atpaawej/persuasion` | **Step 1–2**：受众四行心理诊断 → 叙事传输与情绪重构 → **绿灯伦理自检** |
+> | **`child-family-psychology`** | `https://github.com/sdhack/mozai-family-comic` (`skills/child-family-psychology`) | **Step 1–2**：墨仔(6岁)/墨妹(3岁)分龄校准 → 双向亲子翻译 → 育儿心理工具锚定 |
+> | **`viral-hooks`** | `https://github.com/rediumvex/viral-hooks-skill` | **Step 1 & 3**：用 10 大心理学钩子（Stop-Scroll + Retention）打磨标题与封面首图 |
+> | **`carousel-narratives`** | `https://github.com/yaxeen/storytelling-skills` (`skills/carousel-narratives`) | **Step 2–3**：六大叙事杠杆 + Slide Map 滑动节拍表 + 一格一念头（2 秒扫读） |
+> | **`claude-cognitive-toolkit`** | `https://github.com/glebis/claude-cognitive-toolkit` | **Step 2**：融入 CBT/DBT 情绪调节（Opposite Action 相反行动 + DEAR MAN 沟通） |
+> | **`psychologist-analyst`** | `https://github.com/rysweet/amplihack` (`.claude/skills/psychologist-analyst`) | **Step 1–2**：三代同堂家庭群体动力学分析 + 行为动机与认知偏差校验 |
+> | **`devpsych-study-design`** | `https://github.com/brycewang-stanford/Awesome-Journal-Skills` (`Developmental-Psychology-Skills/...`) | **Step 1–2**：发展心理学分龄严谨度把关（避免跨龄行为错位） |
 >
-> 3. **条件联动技能**：
->    - 涉及长辈/隔代互动时，调用 `renqing-shigu`（[renqing-shigu-skill/SKILL.md](../renqing-shigu-skill/SKILL.md)）把关高情商表达；
->    - 公众号/小绿书成稿润色去 AI 味时，可调用 `yunque-deai-zh`（[yunque-deai-zh/SKILL.md](../yunque-deai-zh/SKILL.md)）。
+> **条件联动技能**：
+> - 涉及长辈/隔代互动时，调用 `renqing-shigu`（[renqing-shigu-skill/SKILL.md](../renqing-shigu-skill/SKILL.md)）把关高情商表达；
+> - 公众号/小绿书成稿润色去 AI 味时，可调用 `yunque-deai-zh`（[yunque-deai-zh/SKILL.md](../yunque-deai-zh/SKILL.md)）。
 
 创作前同时按需查阅本技能参考文档：
 - 角色设定与 3D 视觉锚点：[ip-bible.md](./references/ip-bible.md)
