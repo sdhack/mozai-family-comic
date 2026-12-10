@@ -4,8 +4,16 @@
 
 - **核心风格**：3D Pixar / Disney 高精度 CGI 动画电影质感。
 - **材质与光影**：角色身体为圆润光滑、带有轻微高光和次表面散射（Subsurface Scattering）质感的亮黑色水滴/墨滴造型；大而有神的卡通眼睛（高光清晰、情绪丰富）；纤细黑色四肢配圆润小手小脚；画面色彩明快饱满，温暖治愈的阳光或温馨室内光影。
-- **核心英文风格锚点（每条生图提示词必带）**：
-  `3D Pixar animation style, Disney CGI aesthetic, glossy smooth black ink-drop teardrop-shaped characters, big expressive cartoon eyes, thin black arms and legs with small rounded hands and feet, soft cinematic lighting, vibrant colors, highly detailed, 8k`
+- **身高比例与一致性铁律（Scale & Reference Lock）**：
+  - 严格对齐参考图 `resources/mozai-family-ref.jpg`：墨妹最小（约墨仔 `2/3` 身高），墨仔约为墨爸/墨妈 `1/2` 身高，墨爸略高于墨妈，墨爷爷与墨奶奶与父母同辈等高略微圆润。
+  - 每次生图提示词必须包含 `consistent with reference image mozai-family-ref.jpg` 以及角色间的相对大小关系与地面接触点（`feet planted firmly on the floor/chair`）。
+- **每格生图提示词标准 4 段式模板（含顶部儿童向文案）**：
+  ```text
+  [Top Banner Text] At the top 20% clean pastel cream banner area, render bold cute rounded Chinese comic text "【顶部儿童向趣味文案，≤15字】" clearly with warm dark brown outline, never overlapping characters' head leaves or flowers.
+  [Style & Reference] 3D Pixar animation style, Disney CGI aesthetic, consistent with reference image mozai-family-ref.jpg, glossy smooth black ink-drop teardrop-shaped characters, big expressive cartoon eyes, thin black arms and legs with small rounded hands and feet, soft cinematic lighting, vibrant colors, highly detailed, 8k, aspect ratio 3:4.
+  [Characters & Scale] [填入出场角色英文锚点 + 相对身高比例，如 Mo Ma (tall) standing next to Mozai (half her height) and Momei (smallest, 2/3 of Mozai)].
+  [Scene, Action & Physics] [精确场景、昼夜光线、道具位置、角色脚踏实地的接触面、视线朝向与因果动作].
+  ```
 
 ---
 
