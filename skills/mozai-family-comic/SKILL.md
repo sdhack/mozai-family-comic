@@ -93,10 +93,12 @@ description: >-
   - **气泡对白**：每格不超过 2 句简短口语，保证手机端 2 秒扫读。
 - **生图提示词（中英双语，必须直接内嵌顶部文案与四重校验）**：
   每条提示词必须按以下 **4 段式结构** 编写，缺一不可：
-  1. **顶部文案直出指令（Top Kid-Friendly Caption）**：明确指定顶部约 `18%–22%` 干净留白横幅/云朵牌区域，直接渲染精确中文文案，要求**大号圆润卡通手写体、高对比暖色描边、绝不遮挡角色头顶叶子/花朵**（英文模板：`At the top 20% clean pastel cream banner area, render bold cute rounded Chinese comic text "【顶部儿童向文案】" clearly, never overlapping characters' head leaves or flowers.`）。
-  2. **电影级画风与参考图绑定**：必须包含 `Feature-film Pixar/Disney CGI animation still`、`strictly matching reference image mozai-family-ref.jpg`、电影镜头与光影参数（如 `35mm/50mm/85mm cinema lens, volumetric lighting, shallow depth of field`）、反人类化锁定（`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`）及目标比例（`3:4` 或 `9:16`）。
+  1. **顶部文案与绘本字幕/气泡直出指令（Top Caption & Picture-Book Subtitles）**：
+     - 顶部约 `18%` 干净奶油色绘本横幅区域直接渲染精确中文标题（大号圆润卡通手写体、高对比暖棕色描边、绝不遮挡角色头顶叶子/花朵）。
+     - **画面内嵌绘本字幕/气泡**：旁白/金句格在底部 `12%` 柔和奶油色绘本字幕条中清晰渲染中文旁白；对话格则在角色上方留白处加入干净的绘本对话气泡并指明说话角色，绝不遮挡五官或头饰。
+  2. **绘本画风与参考图绑定**：必须包含 `Warm whimsical children's picture book illustration style, soft painterly storybook texture, gentle warm gouache and colored-pencil warmth combined with cute glossy smooth black ink-drop characters strictly matching reference image mozai-family-ref.jpg`、反人类化锁定（`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`）及目标比例（`3:4` 或 `9:16`）。
   3. **人物一致性、负向防串台与安全词铁律**：
-     - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点，并显式加入**负向防串台约束**：墨仔必加 `NO necktie`；墨妈与墨爸必加 `NO glasses`。
+     - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点，并显式加入**负向防串台约束**：墨仔必加 `NO necktie, NO glasses`；墨妹必加 `NO glasses`；墨妈与墨爸必加 `NO glasses`。
      - 显式声明**单体水滴轮廓（严禁葫芦/花生/雪人束腰体型）**与**相对身高比例**（`single smooth plump teardrop silhouette, NO gourd shape, NO pinched waist, NO snowman two-segment body`；墨妹 ≈ 墨仔 2/3 身高，墨仔 ≈ 墨爸/墨妈 1/2 身高，墨爸略高于墨妈）。
      - **生图安全词规范**：英文提示词中**严禁出现 `no clothes`、`baby`、`skin` 等易触发图生图安全审核误拦截的词汇**，统一替换为 `classic bare ink-drop form`、`little sister` / `toddler highchair`、`glossy ink-drop surface`。
   4. **物理性、场景一致性锁与时空逻辑**：
@@ -117,6 +119,6 @@ description: >-
 3. **成片强制质检清单（五重门禁）**：
    - **页数硬门禁**：每篇稿件必须产出 **至少 10 页**（`Panel 1 ~ Panel 10+`）的完整分镜脚本、双语生图提示词及对应成图 `panel_01.png` ~ `panel_10.png+`，严禁偷工减料少于 10 页。
    - **顶部儿童向文案门禁**：每一格生图提示词中必须直接内嵌顶部儿童向中文文案及顶部留白排版指令，且文字清晰不压头饰。
-   - **人物一致性门禁**：全员保持**单体饱满水滴轮廓（严禁葫芦/雪人两节体型）**；墨仔头顶是**两片绿叶**（无衣服）；墨妹有**粉色蝴蝶结+米黄碎花粉边围兜**；墨爸有**天蓝领带**（不戴眼镜）；墨妈有**白花+淡粉围裙**（不穿粉披肩、不戴眼镜）；墨爷爷**金黄叶+金丝眼镜+拐杖**；墨奶奶**金黄芽粉花+金丝眼镜+粉披肩**；身高比例梯队一致。
+   - **人物一致性门禁**：全员保持**单体饱满水滴轮廓（严禁葫芦/雪人两节体型）**；墨仔头顶是**两片绿叶**（无衣服、不戴眼镜）；墨妹有**粉色蝴蝶结+米黄碎花粉边围兜**（不戴眼镜）；墨爸有**天蓝领带**（不戴眼镜）；墨妈有**白花+粉白格子荷叶边背带围裙**（不穿粉披肩、不戴眼镜）；墨爷爷**金黄叶+金丝眼镜+拐杖**；墨奶奶**金黄芽粉花+金丝眼镜+粉披肩**；身高比例梯队一致。
    - **物理、场景一致性与画幅占比门禁**：同场戏所有分镜复用同一固定 `Scene Anchor`（桌椅、窗位、桌布、光源前后一致）；人物占比控制在 **35%–55%** 留足环境空间（不贴脸占满）；无悬空/穿模，视线朝向与昼夜光线连贯。
    - **安全区门禁**：封面核心主体与文字处于画面中央安全区，避免被公众号/小绿书裁切。
