@@ -8,12 +8,12 @@
   - **严格单体水滴轮廓（严禁葫芦/雪人/束腰体型）**：所有角色身体必须是**上下一体、圆润饱满的经典光滑水滴/墨滴造型**（底部圆鼓、向上自然收尖成一颗小卷芽），**绝不能出现中间收窄、分成上下两节的葫芦/花生/雪人轮廓**。
   - **身高比例梯队**：严格对齐参考图 `resources/mozai-family-ref.jpg`：墨妹最小（约墨仔 `2/3` 身高），墨仔约为墨爸/墨妈 `1/2` 身高，墨爸略高于墨妈，墨爷爷与墨奶奶与父母同辈等高略微圆润。
   - 每次生图提示词必须包含 `consistent with reference image mozai-family-ref.jpg`、`single smooth plump teardrop silhouette, NO gourd shape, NO pinched waist, NO snowman two-segment body` 以及角色间的相对大小关系与地面接触点（`feet planted firmly on the floor/chair`）。
-- **每格生图提示词标准 4 段式模板（含顶部儿童向文案）**：
+- **每格生图提示词标准 4 段式模板（电影级 + 含顶部儿童向文案 + 防漂移安全词）**：
   ```text
   [Top Banner Text] At the top 20% clean pastel cream banner area, render bold cute rounded Chinese comic text "【顶部儿童向趣味文案，≤15字】" clearly with warm dark brown outline, never overlapping characters' head leaves or flowers.
-  [Style & Reference] 3D Pixar animation style, Disney CGI aesthetic, consistent with reference image mozai-family-ref.jpg, glossy smooth black ink-drop teardrop-shaped characters, big expressive cartoon eyes, thin black arms and legs with small rounded hands and feet, soft cinematic lighting, vibrant colors, highly detailed, 8k, aspect ratio 3:4.
-  [Characters & Scale] [填入出场角色英文锚点 + 相对身高比例，如 Mo Ma (tall) standing next to Mozai (half her height) and Momei (smallest, 2/3 of Mozai)].
-  [Scene, Action & Physics] [精确场景、昼夜光线、道具位置、角色脚踏实地的接触面、视线朝向与因果动作].
+  [Cinematic Style & Reference] Feature-film Pixar/Disney CGI animation still, strictly matching reference image mozai-family-ref.jpg. ALL characters are cute glossy smooth black ink-drop beings with a single smooth plump teardrop silhouette (NO gourd shape, NO pinched waist, NO snowman two-segment body, NO human beings, pure ink-drop characters only), big expressive cartoon eyes and thin black arms/legs. Shot on [35mm/50mm/85mm] cinema lens, [low-angle / over-the-shoulder / shallow depth of field with foreground bokeh], volumetric lighting, rim light, subsurface scattering, 8k, aspect ratio 3:4.
+  [Characters & Scale] [填入出场角色英文锚点 + 相对身高比例 + 负向防串台约束（如 Mozai: classic bare ink-drop form, NO necktie; Mo Ma/Mo Pa: NO glasses）; 严禁使用 no clothes / baby / skin 等易触发安全拦截的词汇].
+  [Scene, Action & Physics] [室内外场景锁（如 INDOOR dining room ONLY, NO outdoor grass）、昼夜光线、道具位置、角色脚踏实地的接触面、视线朝向与因果动作].
   ```
 
 ---
@@ -24,10 +24,10 @@
 
 | 角色 | 家庭身份 | 外观与配饰特征（中文核对） | 英文生图锚点（Prompt Snippet） | 性格与故事担当 |
 | :--- | :--- | :--- | :--- | :--- |
-| **墨仔** | 主角·哥哥（约6岁） | 小号黑色墨滴，头顶**两片嫩绿小叶子**，大眼睛亮晶晶，**无任何衣物配饰** | `Mozai, a cute small black ink-drop boy character with two bright green leaves sprouting on top of his head, big expressive eyes, cheerful smile, no clothes` | 好奇心爆棚、鬼点子多、爱问“为什么”、偶尔小调皮但超级护妹暖心 |
-| **墨妹** | 妹妹（约3岁） | 最小号黑色墨滴，头顶**两片嫩绿小叶 + 粉色蝴蝶结**，长睫毛，戴**米黄碎花粉边小围兜** | `Momei, the smallest cute black ink-drop baby sister character with two green leaves and a pink bow on top of her head, eyelashes, wearing a cute pastel yellow-and-pink floral scalloped bib` | 呆萌吃货、哥哥的忠实小跟班、童言无忌的金句制造机 |
-| **墨爸** | 爸爸 | 高大黑色墨滴，头顶**三片翠绿叶子**，系**天蓝色领带** | `Mo Pa, a tall black ink-drop dad character with three green leaves sprouting on his head, wearing a sky-blue necktie` | 表面靠谱幽默、实则“带娃猪队友”兼女儿奴，擅长用奇思妙想化解尴尬 |
-| **墨妈** | 妈妈 | 黑色墨滴，头顶**绿色嫩芽 + 白色小花**，长睫毛，穿**淡粉色背带围裙** | `Mo Ma, a black ink-drop mom character with a green sprout and a white flower on top of her head, eyelashes, wearing a pastel pink apron` | 温柔又真实的当代老母亲（辅导作业也会崩溃），刀子嘴豆腐心，家庭灵魂 |
+| **墨仔** | 主角·哥哥（约6岁） | 小号黑色墨滴，头顶**两片嫩绿小叶子**，大眼睛亮晶晶，**无任何衣物配饰** | `Mozai, a cute small black ink-drop boy character with a single smooth plump teardrop silhouette, two bright green leaves sprouting on top of his head, big expressive eyes, cheerful smile, classic bare ink-drop form, NO necktie` | 好奇心爆棚、鬼点子多、爱问“为什么”、偶尔小调皮但超级护妹暖心 |
+| **墨妹** | 妹妹（约3岁） | 最小号黑色墨滴，头顶**两片嫩绿小叶 + 粉色蝴蝶结**，长睫毛，戴**米黄碎花粉边小围兜** | `Momei, the smallest cute black ink-drop little sister character with a single smooth plump teardrop silhouette, two green leaves and a pink bow on top of her head, eyelashes, wearing a cute pastel yellow-and-pink floral scalloped bib` | 呆萌吃货、哥哥的忠实小跟班、童言无忌的金句制造机 |
+| **墨爸** | 爸爸 | 高大黑色墨滴，头顶**三片翠绿叶子**，系**天蓝色领带** | `Mo Pa, a tall black ink-drop dad character with a single smooth plump teardrop silhouette, three green leaves sprouting on his head, wearing a sky-blue necktie, NO glasses` | 表面靠谱幽默、实则“带娃猪队友”兼女儿奴，擅长用奇思妙想化解尴尬 |
+| **墨妈** | 妈妈 | 黑色墨滴，头顶**绿色嫩芽 + 白色小花**，长睫毛，穿**淡粉色背带围裙** | `Mo Ma, a black ink-drop mom character with a single smooth plump teardrop silhouette, a green sprout and a white flower on top of her head, eyelashes, wearing a pastel pink apron, NO glasses` | 温柔又真实的当代老母亲（辅导作业也会崩溃），刀子嘴豆腐心，家庭灵魂 |
 | **墨爷爷** | 爷爷 | 黑色墨滴，头顶**金黄色三片叶子**，**白色浓眉 + 圆框金丝眼镜**，手持**木质拐杖** | `Grandpa Mo, a black ink-drop grandpa character with three golden-yellow leaves on his head, bushy white eyebrows, round gold-rimmed glasses, holding a wooden walking cane` | 老顽童、宠孙狂魔、生活智慧担当，常和墨爸上演“父子斗智” |
 | **墨奶奶** | 奶奶 | 黑色墨滴，头顶**金黄嫩芽 + 粉色小花**，**白色眉毛 + 圆框金丝眼镜**，穿**粉色花边针织披肩（带白色珍珠扣）** | `Grandma Mo, a black ink-drop grandma character with a golden sprout and a pink flower on her head, white eyebrows, round gold-rimmed glasses, wearing a pink scalloped knitted shawl with a white pearl button` | 投喂专家（“有一种饿叫奶奶觉得你饿”）、温柔护短、家里的润滑剂 |
 

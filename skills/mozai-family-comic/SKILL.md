@@ -86,7 +86,7 @@ description: >-
 > **10+ 页节奏铁律**：用“反应特写拆格 + 情绪递进 + 干货微动作独立成页”自然撑满 10+ 页，保证每页只有 1 个核心念头、文字精简、手指越滑越顺。
 
 以结构化表格或分镜卡输出每一格（Panel 1 ~ Panel N）：
-- **景别与构图**：远景 / 全景 / 中景 / 特写 / 对半对比。
+- **景别与电影级分镜构图**：拒绝呆板平面摆拍，必须按剧情情绪调度电影镜头语言——**35mm 低角度仰拍**（凸显冲击感）/ **50mm 过肩双人镜头**（对话张力）/ **微倾斜 Dutch Angle**（喜剧慌乱）/ **85mm 浅景深特写**（情绪转折），并搭配前景虚化纵深（foreground bokeh）、丁达尔体积光（volumetric sunbeams）与轮廓光（rim lighting）。
 - **出场角色与精确特征**：必须严格核对 [ip-bible.md](./references/ip-bible.md) 中的头顶叶子/花朵/蝴蝶结、眼镜、领带、围裙、披肩、围兜等标志性配饰，**严禁张冠李戴**。
 - **画面大字 / 顶部儿童向文案 / 气泡对白**：
   - **每张图顶部必含“儿童喜欢的趣味文案”**：简短有画面感、带童趣比喻/拟声词/萌系小悬念（**≤ 12–15 字**，如“小叶子冒烟啦！噗噗噗！”、“肚肚装不下啦，明天再吃！”），让 3–6 岁孩子看图也能听懂、爱看，同时家长秒懂情绪痛点。
@@ -94,14 +94,15 @@ description: >-
 - **生图提示词（中英双语，必须直接内嵌顶部文案与四重校验）**：
   每条提示词必须按以下 **4 段式结构** 编写，缺一不可：
   1. **顶部文案直出指令（Top Kid-Friendly Caption）**：明确指定顶部约 `18%–22%` 干净留白横幅/云朵牌区域，直接渲染精确中文文案，要求**大号圆润卡通手写体、高对比暖色描边、绝不遮挡角色头顶叶子/花朵**（英文模板：`At the top 20% clean pastel cream banner area, render bold cute rounded Chinese comic text "【顶部儿童向文案】" clearly, never overlapping characters' head leaves or flowers.`）。
-  2. **全局风格与参考图绑定**：必须包含 `3D Pixar` 风格锚点、`consistent with reference image mozai-family-ref.jpg` 及目标比例（`3:4` 或 `9:16`）。
-  3. **人物一致性与体型比例锚点（Character Consistency & Scale）**：
-     - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点（墨仔两片绿叶无衣、墨妹绿叶粉蝴蝶结+米黄碎花粉边围兜、墨爸三片绿叶+天蓝领带、墨妈绿芽白花+淡粉围裙、墨爷爷金黄三叶+金丝眼镜+木拐杖、墨奶奶金黄芽粉花+金丝眼镜+粉披肩）。
-     - 显式声明**单体水滴轮廓（严禁葫芦/花生/雪人束腰体型）**与**相对身高比例**（`single smooth plump teardrop silhouette, NO gourd shape, NO pinched waist`；墨妹 ≈ 墨仔 2/3 身高，墨仔 ≈ 墨爸/墨妈 1/2 身高，墨爸略高于墨妈），避免角色变形或忽大忽小。
-  4. **物理性、时空逻辑性与动作细节（Physics, Logic & Continuity）**：
-     - **脚踏实地与接触面**：必须写明每个角色的物理支撑点（如 `standing firmly on wooden floor` / `sitting solidly on dining chair` / `holding cup in right hand`），严禁角色悬浮半空、穿模或踩在他人头顶叶子上。
-     - **因果与视线逻辑**：角色视线必须朝向对话对象或关注物品（`looking at...`）；前格出现的道具状态变化（打翻的水、贴上的贴纸、亮起的台灯）必须在后格物理延续。
-     - **时空与光影连贯**：同一场戏（如夜间哄睡/清晨出门/晚餐时刻）的窗外天色、时钟时间、灯光色温与角色站位左右关系必须在前后分镜中保持严格一致。
+  2. **电影级画风与参考图绑定**：必须包含 `Feature-film Pixar/Disney CGI animation still`、`strictly matching reference image mozai-family-ref.jpg`、电影镜头与光影参数（如 `35mm/50mm/85mm cinema lens, volumetric lighting, shallow depth of field`）、反人类化锁定（`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`）及目标比例（`3:4` 或 `9:16`）。
+  3. **人物一致性、负向防串台与安全词铁律**：
+     - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点，并显式加入**负向防串台约束**：墨仔必加 `NO necktie`；墨妈与墨爸必加 `NO glasses`。
+     - 显式声明**单体水滴轮廓（严禁葫芦/花生/雪人束腰体型）**与**相对身高比例**（`single smooth plump teardrop silhouette, NO gourd shape, NO pinched waist, NO snowman two-segment body`；墨妹 ≈ 墨仔 2/3 身高，墨仔 ≈ 墨爸/墨妈 1/2 身高，墨爸略高于墨妈）。
+     - **生图安全词规范**：英文提示词中**严禁出现 `no clothes`、`baby`、`skin` 等易触发图生图安全审核误拦截的词汇**，统一替换为 `classic bare ink-drop form`、`little sister` / `toddler highchair`、`glossy ink-drop surface`。
+  4. **物理性、室内外防漂移与时空逻辑**：
+     - **脚踏实地与接触面**：必须写明每个角色的物理支撑点（如 `standing firmly on wooden floor` / `sitting solidly on dining chair`），严禁悬空、穿模或踩在他人头顶叶子上。
+     - **室内外场景锁**：因全家福参考图背景为草地，室内戏必须在提示词中显式声明 `INDOOR ... ONLY, NO outdoor grass or meadow`，防止背景漂移回室外草地。
+     - **因果、视线与光影连贯**：角色视线必须朝向对话对象（`looking at...`）；同一场戏的窗外天色、时钟时间、道具状态与左右站位在前后分镜中保持严格一致。
 
 ---
 
