@@ -40,11 +40,11 @@
 本技能将心理学作为**强制前置依赖（Hard Dependencies）**——每次执行选题策划与正文创作前，必须自动调用以下心理学技能完成校准与伦理自检（详见 [SKILL.md](skills/mozai-family-comic/SKILL.md) 与 [psychology-framework.md](skills/mozai-family-comic/references/psychology-framework.md)）：
 
 - **强依赖 1：`child-family-psychology`（儿童与家庭心理学技能）** — 配套收录于 [skills/child-family-psychology/SKILL.md](skills/child-family-psychology/SKILL.md)
-  - 融合 GitHub [`rysweet/amplihack`](https://github.com/rysweet/amplihack)（`psychologist-analyst`）的**儿童分龄发展视角**（区分约 6 岁墨仔与约 3 岁墨妹）与**三代同堂家庭群体动力学**。
-  - 内置**双向亲子翻译**与五大育儿心理工具（情绪命名法、破裂与修复、正面管教、有限选择权、成长型思维）。
-- **强依赖 2：`persuasion`（认知与传播心理学）** + GitHub [`yaxeen/storytelling-skills`](https://github.com/yaxeen/storytelling-skills)
-  - **六大叙事杠杆**：好奇缺口、情绪镜像、冲突引擎、公约数共鸣、预期违背、三幕结构。
-  - **Carousel Slide Map**：`Slide 1 Hook` → `Slide 2 Stakes` → `Slide 3~N-1 反转推进` → `Slide N Payoff & CTA`。
+  - 融合 GitHub [`brycewang-stanford/Awesome-Journal-Skills`](https://github.com/brycewang-stanford/Awesome-Journal-Skills)（1.5k+ Stars，`Developmental-Psychology-Skills`）与 [`rysweet/amplihack`](https://github.com/rysweet/amplihack)（76+ Stars，`psychologist-analyst`）的**儿童分龄发展视角**（区分约 6 岁墨仔与约 3 岁墨妹）与**三代同堂家庭群体动力学**。
+  - 融合 [`glebis/claude-cognitive-toolkit`](https://github.com/glebis/claude-cognitive-toolkit)（37+ Stars）的 **CBT/DBT 父母情绪调节（Opposite Action 相反行动 + DEAR MAN 温和坚定沟通）**，搭配**双向亲子翻译**与五大育儿心理工具。
+- **强依赖 2：`persuasion`（认知与传播心理学）** + GitHub [`rediumvex/viral-hooks-skill`](https://github.com/rediumvex/viral-hooks-skill)（170+ Stars）+ [`yaxeen/storytelling-skills`](https://github.com/yaxeen/storytelling-skills)（47+ Stars）
+  - **10 大心理学钩子触发器**：Stop-Scroll（具体数字/否定/提问/清单）+ Retention（自白/故事/情绪）+ 破圈（好奇/反常识/权威）。
+  - **六大叙事杠杆 & Carousel Slide Map**：`Slide 1 Hook` → `Slide 2 Stakes` → `Slide 3~N-1 反转推进` → `Slide N Payoff & CTA`。
   - **绿灯伦理自检（Disclosure Test）**：不贩卖育儿焦虑、不制造恶意对立。
 
 ---

@@ -1,11 +1,32 @@
 # 墨仔一家 · 心理学双引擎创作框架
 
-本框架融合了以下开源心理学与叙事技能的核心机制：
-- **GitHub `yaxeen/storytelling-skills`**（`storytelling-hooks` & `carousel-narratives`）：六大心理学叙事杠杆 + 滑动图文卡节拍表
-- **GitHub `rysweet/amplihack`**（`psychologist-analyst`）：发展心理学（儿童分龄特征）+ 家庭群体动力学（三代同堂互动）
-- **本地 `persuasion` & `renqing-shigu-skill`**：认知负荷、情绪重构、绿灯伦理自检与中国式高情商沟通
+本框架融合了以下 GitHub 高赞开源心理学与叙事技能的核心机制：
+- **GitHub `brycewang-stanford/Awesome-Journal-Skills`（1,500+ Stars）**：`Developmental-Psychology-Skills` 发展心理学分龄严谨度（避免年龄错位）
+- **GitHub `rediumvex/viral-hooks-skill`（170+ Stars）**：10 大心理学爆款钩子触发器（Stop-Scroll + Retention 组合拳）
+- **GitHub `rysweet/amplihack`（76+ Stars）**：`psychologist-analyst` 发展心理学 + 家庭群体动力学
+- **GitHub `yaxeen/storytelling-skills`（47+ Stars）**：六大心理学叙事杠杆 + 滑动图文卡节拍表（`carousel-narratives`）
+- **GitHub `glebis/claude-cognitive-toolkit`（37+ Stars）**：CBT/DBT 情绪调节（Opposite Action 相反行动 + DEAR MAN 温和坚定沟通）
+- **本地强依赖 `persuasion` & `child-family-psychology` & `renqing-shigu-skill`**：认知负荷、情绪重构、绿灯伦理自检与中国式高情商沟通
 
 > **核心原则**：科学理论留在幕后推理中，台前交付给读者的是**有温度的生活故事和一句能直接用的“人话”**（不掉书袋、不说教）。
+
+---
+
+## 零、 10 大心理学爆款钩子触发器（源自 `rediumvex/viral-hooks-skill`）
+
+每次出 **3 个备选选题标题** 时，必须混搭以下触发器（推荐：**1 个 Stop-Scroll 停滑类 + 1 个 Retention 留存类 + 1 个反常识/好奇类**）：
+
+- **Stop-Scroll 停滑类**：
+  1. **Specificity（具体数字/时刻）**：如“晚上 9 点 15 分”“3 岁墨妹”“2 分钟倒计时”
+  2. **Negation（否定警示）**：如“千万别在睡前对娃说这句话”
+  3. **Question（扎心提问）**：如“为什么大人总说别急，自己却先跳脚？”
+  4. **Listicle（清单干货）**：如“墨妈实测管用的 3 个睡前小动作”
+- **Retention 留存共情类**：
+  5. **Confession（真实自白）**：如“吼完娃后，我躲在阳台偷偷哭了”
+  6. **Story（故事开篇）**：如“门缝悄悄推开，墨仔端来半杯水…”
+  7. **Emotional（情绪直击）**：如“一句话让我当场破防”
+- **破圈裂变类**：
+  8. **Curiosity（好奇缺口）** / 9. **Contrarian（反常识重构）** / 10. **Authority（科学背书人话版）**
 
 ---
 
