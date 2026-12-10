@@ -6,7 +6,7 @@
 - **材质与光影**：水彩/水粉与彩铅的柔和绘本肌理背景，搭配圆润光滑、带有柔和质感高光的亮黑色水滴/墨滴角色；大而有神的卡通眼睛；画面色彩明快温馨、柔和治愈。
 - **体型轮廓与一致性铁律（Silhouette, Scale & Reference Lock）**：
   - **严格单体连续水滴轮廓（严禁雪人/葫芦/两节体态）**：所有角色身体必须是**上下一体、宽圆底部平滑连续向上收尖成小卷芽的经典水滴/墨滴造型**，**绝不能出现任何腰部收窄、颈部凹陷、分成上下两球堆叠的雪人/葫芦/花生/梨形体态**（哪怕在弯腰、坐姿、拥抱或戴围兜/围裙/领带时，也必须保持单一水滴轮廓不被勒出两节）。
-  - **身高比例梯队**：严格对齐参考图 `resources/mozai-family-ref.jpg`：墨妹最小（约墨仔 `2/3` 身高），墨仔约为墨爸/墨妈 `1/2` 身高，墨爸略高于墨妈，墨爷爷与墨奶奶与父母同辈等高略微圆润。
+  - **身高比例梯队（严禁透视倒挂）**：严格对齐参考图 `resources/mozai-family-ref.jpg`：墨妹最小（约墨仔 `2/3` 身高），墨仔约为墨爸/墨妈 `1/2` 身高，墨爸略高于墨妈，墨爷爷与墨奶奶与父母同辈等高略微圆润。**成图画面中必须让父母在视觉上明显高大过孩子（约 1.7–2 倍），绝不允许因为孩子靠前、父母靠后而出现“墨仔比妈妈还大”的体型倒挂。**
   - 每次生图提示词必须包含 `strictly matching reference image mozai-family-ref.jpg`、`strictly unified single-piece continuous teardrop silhouette (wide rounded bottom tapering smoothly to a pointed curl top), ZERO waist constriction, ZERO neck indentation, NO snowman stacked-balls shape, NO gourd or peanut two-segment body` 以及角色间的相对大小关系与地面接触点（`feet planted firmly on the floor/chair`）。
 - **每格生图提示词标准 4 段式模板（电影级 + 含顶部儿童向文案 + 防漂移安全词）**：
   ```text
