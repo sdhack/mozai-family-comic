@@ -2,8 +2,8 @@
 
 ## 1. 全局画风锚点（Visual Style）
 
-- **核心风格**：温暖治愈的儿童绘本插画风（Warm Whimsical Children's Picture Book Illustration）+ 保留新版 IP 图光滑可爱的 3D 墨滴角色质感。
-- **材质与光影**：水彩/水粉与彩铅的柔和绘本肌理背景，搭配圆润光滑、带有柔和质感高光的亮黑色水滴/墨滴角色；大而有神的卡通眼睛；画面色彩明快温馨、柔和治愈。
+- **核心风格**：温暖治愈的儿童水粉绘本插画风（Uniform Soft Warm Gouache Children's Picture Book Illustration）+ 光滑可爱的 3D 墨滴角色质感（**严禁混用彩铅颗粒词，防止整套图画风在颗粒感与厚涂感之间摇摆**）。
+- **材质与光影**：干净柔和的暖调水粉绘本笔触背景，搭配圆润光滑、带有柔和质感高光的亮黑色水滴/墨滴角色；大而有神的卡通眼睛；画面色彩明快温馨、柔和治愈。同场戏须通过“角色参考图 + 本场首图场景基准图”**双图垫图**锁死房间布局、壁画、灯具与色温。
 - **体型轮廓与一致性铁律（Silhouette, Scale & Reference Lock）**：
   - **严格单体连续水滴轮廓（严禁雪人/葫芦/两节体态）**：所有角色身体必须是**上下一体、宽圆底部平滑连续向上收尖成小卷芽的经典水滴/墨滴造型**，**绝不能出现任何腰部收窄、颈部凹陷、分成上下两球堆叠的雪人/葫芦/花生/梨形体态**（哪怕在弯腰、坐姿、拥抱或戴围兜/围裙/领带时，也必须保持单一水滴轮廓不被勒出两节）。
   - **身高比例梯队（严禁透视倒挂）**：严格对齐参考图 `resources/mozai-family-ref.jpg`：墨妹最小（约墨仔 `2/3` 身高），墨仔约为墨爸/墨妈 `1/2` 身高，墨爸略高于墨妈，墨爷爷与墨奶奶与父母同辈等高略微圆润。**成图画面中必须让父母在视觉上明显高大过孩子（约 1.7–2 倍），绝不允许因为孩子靠前、父母靠后而出现“墨仔比妈妈还大”的体型倒挂。**
@@ -11,7 +11,7 @@
 - **每格生图提示词标准 4 段式模板（电影级 + 含顶部儿童向文案 + 防漂移安全词）**：
   ```text
   [Top Banner & Picture Book Subtitles] At the top 18% clean pastel cream storybook header, render bold cute rounded Chinese picture-book title "【顶部儿童向趣味文案，≤15字】" with warm dark brown outline. Include clean cream-colored storybook subtitle box at bottom 12% OR cute rounded speech bubbles pointing to speakers for dialogue/narration, never overlapping characters' faces, head leaves or flowers.
-  [Picture Book Style & Reference] Warm whimsical children's picture book illustration style, soft painterly storybook texture, gentle warm gouache and colored-pencil warmth combined with cute glossy smooth black ink-drop characters matching the character art style of reference image mozai-family-ref.jpg. ALL characters have a strictly unified single-piece continuous teardrop body (wide rounded bottom tapering smoothly to a pointed curl top, ZERO waist constriction, ZERO neck indentation, NO snowman stacked-balls shape, NO gourd or peanut two-segment body, NO human beings, pure ink-drop characters only), big expressive cartoon eyes and thin black arms/legs. Medium-wide storybook framing where characters occupy only 35%-55% of the frame height with generous room environment and breathing room around them (NOT oversized close-up), soft warm lighting, aspect ratio 3:4.
+  [Picture Book Style & Reference] Uniform soft warm gouache children's picture-book illustration style with clean smooth painterly brushwork, paired with cute glossy smooth black ink-drop characters matching the character art style of reference image mozai-family-ref.jpg (NO heavy rough crayon or grainy colored-pencil scribbles). When a scene reference image is provided as the second image, strictly match the EXACT room art style, color palette, lighting, furniture layout, and props of the second reference image. ALL characters have a strictly unified single-piece continuous teardrop body (wide rounded bottom tapering smoothly to a pointed curl top, ZERO waist constriction, ZERO neck indentation, NO snowman stacked-balls shape, NO gourd or peanut two-segment body, NO human beings, pure ink-drop characters only), big expressive cartoon eyes and thin black arms/legs. Medium-wide storybook framing where characters occupy only 35%-55% of the frame height with generous room environment and breathing room around them (NOT oversized close-up), soft warm lighting, aspect ratio 3:4.
   [Characters & Scale — STRICTLY N CHARACTERS ONLY] There are ONLY N characters in the entire room: (1) ... (2) ... [填入出场角色英文锚点 + 相对身高比例 + 负向防串台约束（如 Mozai: classic bare/simple smooth ink-drop form, NO necktie, NO glasses; Momei: NO glasses; Mo Ma: PURE WHITE five-petal flower (NOT pink flower), NO glasses; Mo Pa: NO glasses）; 严禁点名未出场角色，严禁使用 no clothes / baby / skin 等易触发安全拦截的词汇].
   [Scene Anchor & Physics] [全场戏原样复用的固定 Scene Anchor（固定房间格局/窗格/墙画/桌椅桌布/光源方向 + INDOOR ONLY, NO outdoor grass）、道具位置、角色脚踏实地的接触面、视线朝向与因果动作].
   ```

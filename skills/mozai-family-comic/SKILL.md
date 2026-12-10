@@ -103,7 +103,10 @@ description: >-
   1. **顶部文案与绘本字幕/气泡直出指令（Top Caption & Picture-Book Subtitles）**：
      - 顶部约 `18%` 干净奶油色绘本横幅区域直接渲染精确中文标题（大号圆润卡通手写体、高对比暖棕色描边、绝不遮挡角色头顶叶子/花朵）。
      - **画面内嵌绘本字幕/气泡**：旁白/金句格在底部 `12%` 柔和奶油色绘本字幕条中清晰渲染中文旁白；对话格则在角色上方留白处加入干净的绘本对话气泡并指明说话角色，绝不遮挡五官或头饰。
-  2. **绘本画风与参考图防串景绑定**：必须包含 `Warm whimsical children's picture book illustration style, soft painterly storybook texture, gentle warm gouache and colored-pencil warmth combined with cute glossy smooth black ink-drop characters matching the character art style of reference image mozai-family-ref.jpg`、反人类化锁定（`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`）及目标比例（`3:4` 或 `9:16`）。
+  2. **单一纯化画风与“双图场景基准锁”（防画风摇摆/防道具漂移）**：
+     - **纯化画风锁定**：提示词必须使用统一单一画风 `Uniform soft warm gouache children's picture-book illustration style with clean smooth painterly brushwork, paired with smooth glossy black ink-drop characters matching the character art style of reference image mozai-family-ref.jpg (NO heavy rough crayon or grainy colored-pencil scribbles)`，**严禁混用 `colored-pencil` 等容易导致笔触摇摆的颗粒词**。
+     - **同场戏双图链式垫图（Scene-Ref Chaining）**：同一场戏第 1 张基准图（锁死画风、色温、家具布局、壁画与灯具）生成确认后，同场后续分镜调用 `/v1/images/edits` 时**必须同时传入两张参考图**：`-F "image=@mozai-family-ref.jpg"`（锁角色）+ `-F "image=@<本场基准图>"`（锁场景与画风），并在提示词中声明 `Strictly match BOTH the character art style of the first reference image and the EXACT indoor room art style, color palette, lighting, furniture layout, and props of the second reference image`。
+     - 反人类化锁定：`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`，目标比例 `3:4` 或 `9:16`。
   3. **人物一致性、正向人数锁、体态轮廓锁定与安全词铁律**：
      - **正向锁定出场人数（防全家福串人）**：在 `[Characters & Scale]` 开头必须写明 `STRICTLY N CHARACTERS ONLY — There are ONLY N characters in the entire room: (1) ... (2) ...`；**严禁在提示词中点名未出场角色或写 `NO grandpa / NO grandma / discard outdoor meadow`**（实测负向点名会反向唤醒参考图中的多余角色与户外草地）。
      - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点（墨妈头顶必须锁死 `MUST have BOTH: EXACTLY ONE bright green leaf AND ONE pure white five-petal flower with a yellow center side by side on top of her head (NEVER flower without green leaf, NOT pink flower)`，严禁用模糊的 `sprout` 导致模型吞掉绿叶），并显式加入防串台约束：墨仔必加 `NO necktie, NO glasses`；墨妹必加 `NO glasses`；墨妈与墨爸必加 `NO glasses`。
