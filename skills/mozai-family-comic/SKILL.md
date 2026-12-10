@@ -90,7 +90,7 @@ description: >-
 - **Slide 9（心理微动作落地）**：把本集核心心理学工具提炼为 1 句好懂、可立刻照做的“人话版微动作/话术”（决定收藏率）。
 - **Slide 10–N（Payoff 尾声彩蛋与 CTA，N ≥ 10）**：首尾呼应的暖心收尾 + 家庭搞笑小彩蛋 + 评论区互动提问。
 
-> **10+ 页节奏铁律**：用“反应特写拆格 + 情绪递进 + 干货微动作独立成页”自然撑满 10+ 页，保证每页只有 1 个核心念头、文字精简、手指越滑越顺。
+> **10+ 页自然节奏铁律（拒绝凑整数 10 页，亦拒绝硬塞）**：`10 页` 只是底线而非目标上限（推荐 **11–14 页**自然展开）。只要剧情需要“萌娃独立补刀格 / 反应特写拆格 / 情绪缓冲与仪式感落幕 / 干货微动作独立成页”，就应果断拆格，严禁为了凑成整数 10 页而把两句台词或两个动作硬挤在同一格里，保证每页只有 1 个核心念头、手机端 2 秒扫读完。
 
 以结构化表格或分镜卡输出每一格（Panel 1 ~ Panel N）：
 - **景别与电影级分镜构图（控占比·留呼吸感）**：拒绝呆板平面摆拍，也**严禁人物贴脸过大占满画幅**。除极少数情绪特写格外，默认以**28mm–35mm 中全景/全景**为主，**角色主体仅占画面高度的 35%–55%（留足四周场景环境与呼吸感）**；按剧情情绪调度**低角度仰拍**、**过肩双人镜头**、**微倾斜 Dutch Angle**，搭配前景虚化纵深（foreground bokeh）、丁达尔体积光（volumetric sunbeams）与轮廓光（rim lighting）。
@@ -103,11 +103,12 @@ description: >-
   1. **顶部文案与绘本字幕/气泡直出指令（Top Caption & Picture-Book Subtitles）**：
      - 顶部约 `18%` 干净奶油色绘本横幅区域直接渲染精确中文标题（大号圆润卡通手写体、高对比暖棕色描边、绝不遮挡角色头顶叶子/花朵）。
      - **画面内嵌绘本字幕/气泡**：旁白/金句格在底部 `12%` 柔和奶油色绘本字幕条中清晰渲染中文旁白；对话格则在角色上方留白处加入干净的绘本对话气泡并指明说话角色，绝不遮挡五官或头饰。
-  2. **绘本画风与参考图绑定**：必须包含 `Warm whimsical children's picture book illustration style, soft painterly storybook texture, gentle warm gouache and colored-pencil warmth combined with cute glossy smooth black ink-drop characters strictly matching reference image mozai-family-ref.jpg`、反人类化锁定（`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`）及目标比例（`3:4` 或 `9:16`）。
-  3. **人物一致性、体态轮廓锁定、负向防串台与安全词铁律**：
-     - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点，并显式加入**负向防串台约束**：墨仔必加 `NO necktie, NO glasses`；墨妹必加 `NO glasses`；墨妈与墨爸必加 `NO glasses`。
+  2. **绘本画风与参考图防串景绑定**：必须包含 `Warm whimsical children's picture book illustration style, soft painterly storybook texture, gentle warm gouache and colored-pencil warmth combined with cute glossy smooth black ink-drop characters matching the character art style of reference image mozai-family-ref.jpg`、反人类化锁定（`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`）及目标比例（`3:4` 或 `9:16`）。
+  3. **人物一致性、正向人数锁、体态轮廓锁定与安全词铁律**：
+     - **正向锁定出场人数（防全家福串人）**：在 `[Characters & Scale]` 开头必须写明 `STRICTLY N CHARACTERS ONLY — There are ONLY N characters in the entire room: (1) ... (2) ...`；**严禁在提示词中点名未出场角色或写 `NO grandpa / NO grandma / discard outdoor meadow`**（实测负向点名会反向唤醒参考图中的多余角色与户外草地）。
+     - 严格复制 [ip-bible.md](./references/ip-bible.md) 中的英文配饰锚点（墨妈花朵需显式锁定 `PURE WHITE five-petal flower (NOT pink flower)` 防奶奶粉花串台），并显式加入防串台约束：墨仔必加 `NO necktie, NO glasses`；墨妹必加 `NO glasses`；墨妈与墨爸必加 `NO glasses`。
      - **体态轮廓铁律（严禁雪人/葫芦/两节体态）**：所有角色必须严格保持参考图中的**单体连续水滴轮廓**（宽圆底部平滑无间断地向上收尖，**绝对禁止出现任何腰部/颈部收窄、上下两球堆叠的雪人/葫芦/花生/梨形体态**）。英文提示词必须显式锁定：`strictly unified single-piece continuous teardrop body (wide rounded bottom tapering smoothly to a pointed curl top), ZERO waist constriction, ZERO neck indentation, NO snowman stacked-balls shape, NO gourd or peanut two-segment body, strictly matching reference silhouette`；并锁死相对身高比例（墨妹 ≈ 墨仔 2/3 身高，墨仔 ≈ 墨爸/墨妈 1/2 身高，墨爸略高于墨妈）。
-     - **生图安全词规范**：英文提示词中**严禁出现 `no clothes`、`baby`、`skin` 等易触发图生图安全审核误拦截的词汇**，统一替换为 `classic bare ink-drop form`、`little sister` / `toddler highchair`、`glossy ink-drop surface`。
+     - **生图安全词规范**：英文提示词中**严禁出现 `no clothes`、`baby`、`skin` 等易触发图生图安全审核误拦截的词汇**，统一替换为 `classic bare ink-drop form`（若仍触发安全拦截，改用 `simple smooth ink-drop form`）、`little sister` / `toddler highchair`、`glossy ink-drop surface`，并将拉扯动作词（如 `tugging`）改为温和交互词（如 `pointing happily / calling out to`）。
   4. **物理性、场景一致性锁与时空逻辑**：
      - **同场戏固定场景锚点（Scene Anchor Lock）**：同一场戏必须在脚本开头先写死 1 段固定 `Scene Anchor` 英文短句（锁定固定房间布局、窗格位置、墙面挂画、餐桌样式与桌布、光源方向），**本场戏每一格提示词原样复用该 `Scene Anchor`**，严禁前一格方木桌无桌布、后一格变圆桌格子布；室内戏必加 `INDOOR ... ONLY, NO outdoor grass or meadow`。
      - **人物画幅占比上限**：在提示词中显式声明 `medium-wide framing, characters occupy only 35%-55% of the frame height with generous room environment and breathing room around them`，避免角色过大挤爆画面。
