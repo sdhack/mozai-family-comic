@@ -32,7 +32,13 @@ description: >-
 - 角色设定与 3D 视觉锚点：[ip-bible.md](./references/ip-bible.md)
 - 对标赛道爆款方法论与平台规格：[viral-playbook.md](./references/viral-playbook.md)
 - 心理学双引擎创作框架（含 GitHub 叙事杠杆）：[psychology-framework.md](./references/psychology-framework.md)
-- 官方角色全家福参考图：`resources/mozai-family-ref.jpg`
+- 官方各角色独立 5 视图参考图（**已废弃旧版单张全家福人物卡，出图时严格按本格实际出场角色按需传入对应独立 5 视图**）：
+  - 墨仔：`resources/characters/mozai.jpg`
+  - 墨妹：`resources/characters/momei.jpg`
+  - 墨爸：`resources/characters/mopa.jpg`
+  - 墨妈：`resources/characters/moma.jpg`
+  - 墨爷爷：`resources/characters/grandpa.jpg`
+  - 墨奶奶：`resources/characters/grandma.jpg`
 
 ---
 
@@ -103,14 +109,15 @@ description: >-
   1. **顶部文案与绘本字幕/气泡直出指令（Top Caption & Picture-Book Subtitles）**：
      - 顶部约 `18%` 干净奶油色绘本横幅区域直接渲染精确中文标题（大号圆润卡通手写体、高对比暖棕色描边、绝不遮挡角色头顶叶子/花朵）。
      - **画面内嵌绘本字幕/气泡**：旁白/金句格在底部 `12%` 柔和奶油色绘本字幕条中清晰渲染中文旁白；对话格则在角色上方留白处加入干净的绘本对话气泡并指明说话角色，绝不遮挡五官或头饰。
-  2. **单一纯化画风与“双图场景基准锁”（防画风摇摆/防道具漂移）**：
-     - **纯化画风锁定**：提示词必须使用统一单一画风 `Uniform soft warm gouache children's picture-book illustration style with clean smooth painterly brushwork, paired with smooth glossy black ink-drop characters matching the character art style of reference image mozai-family-ref.jpg (NO heavy rough crayon or grainy colored-pencil scribbles)`，**严禁混用 `colored-pencil` 等容易导致笔触摇摆的颗粒词**。
-     - **同场戏双图链式垫图（Scene-Ref Chaining）**：同一场戏第 1 张基准图（锁死画风、色温、家具布局、壁画与灯具）生成确认后，同场后续分镜调用 `/v1/images/edits` 时**必须同时传入两张参考图**：`-F "image=@mozai-family-ref.jpg"`（锁角色）+ `-F "image=@<本场基准图>"`（锁场景与画风），并在提示词中声明 `Strictly match BOTH the character art style of the first reference image and the EXACT indoor room art style, color palette, lighting, furniture layout, and props of the second reference image`。
+  2. **单一纯化画风与“独立 5 视图按需垫图 + 同场场景基准锁”（防画风摇摆/防串人/防背面变形）**：
+     - **纯化画风锁定**：提示词必须使用统一单一画风 `Uniform soft warm gouache children's picture-book illustration style with clean smooth painterly brushwork, paired with smooth glossy black ink-drop characters strictly matching the provided individual 5-view character reference sheets (front, left 45°, side, right 45°, back) (NO heavy rough crayon or grainy colored-pencil scribbles)`，**严禁混用 `colored-pencil` 等容易导致笔触摇摆的颗粒词**。
+     - **按出场角色按需传入独立 5 视图（Per-Character 5-View Reference）**：彻底弃用旧版单张全家福人物卡；每一格调用 `/v1/images/edits` 时，**只传入本格实际出场角色的独立 5 视图**（`resources/characters/<角色>.jpg`，例如本格只有墨仔和墨妈出场，就只传 `-F "image=@resources/characters/mozai.jpg"` 和 `-F "image=@resources/characters/moma.jpg"`），从源头杜绝无关角色串入，同时确保正面、45°角、侧面、背面（如墨妈交叉背带、墨妹背面蝴蝶结、墨奶奶披肩背面）360° 精准一致。
+     - **同场戏场景基准链式垫图（Scene-Ref Chaining）**：同一场戏第 1 张基准图（锁死画风、色温、家具布局、壁画与灯具）生成确认后，同场后续分镜调用 `/v1/images/edits` 时，在传入**本格出场角色独立 5 视图**的基础上，再追加传入本场基准图 `-F "image=@<本场基准图>"`，并在提示词中声明 `Strictly match BOTH the exact character designs from the provided 5-view character reference sheets (front/side/back) AND the EXACT indoor room art style, color palette, lighting, furniture layout, and props of the last scene reference image`。
      - 反人类化锁定：`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`，目标比例 `3:4` 或 `9:16`。
   3. **人物一致性、正向人数锁、体态轮廓锁定与安全词铁律**：
      - **正向锁定出场人数（防全家福串人）**：在 `[Characters & Scale]` 开头必须写明 `STRICTLY N CHARACTERS ONLY — There are ONLY N characters in the entire room: (1) ... (2) ...`；**严禁在提示词中点名未出场角色或写 `NO grandpa / NO grandma / discard outdoor meadow`**（实测负向点名会反向唤醒参考图中的多余角色与户外草地）。
-     - **人物提示词锁（Verbatim Character Prompt Lock — 严禁缩写或省略）**：每一格的英文提示词中，**必须将 [ip-bible.md](./references/ip-bible.md) 角色表里的完整 `英文生图锚点` 逐字原样复制（Verbatim Copy-Paste）**到 `[Characters & Scale]` 中，**严禁从第 2 格起偷懒缩写成“Mozai (2 leaves)”或省略睫毛/服饰/负向约束**（如墨爸/墨仔/墨爷爷必须保留 `NO eyelashes`，墨妈/墨妹/墨奶奶必须保留 `cute curved eyelashes`，墨妈必须保留 `MUST have BOTH: EXACTLY ONE bright green leaf AND ONE pure white five-petal flower...`），确保每张图人物形象细节 100% 一致。
-     - **体态轮廓与视觉比例铁律（严禁雪人/葫芦体态，严禁孩子比大人大）**：所有角色必须严格保持参考图中的**单体连续水滴轮廓**（宽圆底部平滑无间断地向上收尖，**绝对禁止出现任何腰部/颈部收窄、上下两球堆叠的雪人/葫芦/花生/梨形体态**）。英文提示词必须显式锁定：`strictly unified single-piece continuous teardrop body (wide rounded bottom tapering smoothly to a pointed curl top), ZERO waist constriction, ZERO neck indentation, NO snowman stacked-balls shape, NO gourd or peanut two-segment body, strictly matching reference silhouette`；并锁死**画面实际视觉比例**（`VISUAL SCALE RULE: Mo Ma/Mo Pa MUST look clearly 1.8x-2x taller and larger than Mozai in the final image; Mozai MUST look clearly larger than Momei (Momei is 2/3 Mozai's height); NEVER place kids in closer foreground than parents so kids never look bigger than parents`）。
+     - **人物提示词锁（Verbatim Character Prompt Lock — 严禁缩写或省略）**：每一格的英文提示词中，**必须将 [ip-bible.md](./references/ip-bible.md) 角色表里的完整 `英文生图锚点` 逐字原样复制（Verbatim Copy-Paste）**到 `[Characters & Scale]` 中，**严禁从第 2 格起偷懒缩写成“Mozai (2 leaves)”或省略配饰/负向约束**（如墨爸/墨爷爷必须保留 `NO eyelashes`，墨妈/墨妹必须保留 `cute curved eyelashes`，墨妈必须保留 `MUST have BOTH: ONE pure white five-petal flower with a yellow center AND TWO bright green leaves...` 及 `criss-cross back straps`，墨爷爷必须是 `EXACTLY TWO golden-yellow leaves`，墨奶奶必须是 `ONE pink five-petal flower AND TWO golden-yellow leaves`），确保每张图人物形象细节 100% 一致。
+     - **体态轮廓与年龄段身高体型尺度铁律（严禁雪人/葫芦体态，严禁把独立 5 视图画成一样高）**：所有角色必须严格保持参考图中的**单体连续水滴轮廓**（宽圆底部平滑无间断地向上收尖，**绝对禁止出现任何腰部/颈部收窄、上下两球堆叠的雪人/葫芦/花生/梨形体态**）。同时，因为 6 张独立 5 视图在各自画布中为等大展示，**凡多角色同框必须显式写明忽略参考图等大画布、严格按年龄段拉开身高与体量差距**：`IGNORE the uniform canvas size of the separate 5-view reference sheets; strictly render realistic age-appropriate height and body-volume differences: Mo Pa (100%, tallest broad adult dad) > Grandpa Mo (93%, slightly shorter stout elder male) > Mo Ma (88%, adult mom, half a head shorter than Mo Pa) > Grandma Mo (84%, slightly shorter rounded elder female) >> Mozai (52%, 6yo boy reaching an adult's waist/lower chest) > Momei (36%, 3yo toddler, smallest in family, ~2/3 of Mozai's height reaching Mozai's shoulder / adult's mid-thigh); NEVER place kids in closer foreground than adults so kids never look equal to or bigger than adults`。英文提示词中同时必须锁定：`strictly unified single-piece continuous teardrop body (wide rounded bottom tapering smoothly to a pointed curl top), ZERO waist constriction, ZERO neck indentation, NO snowman stacked-balls shape, NO gourd or peanut two-segment body, strictly matching reference silhouette`。
      - **生图安全词规范**：英文提示词中若触发图生图安全审核误拦截（`content_policy_violation`），将 `bare ink-drop form` 与 `NO clothes` 替换为 `simple smooth ink-drop form`，将 `baby` / `skin` 替换为 `little sister` / `glossy ink-drop surface`，并将拉扯动作词（如 `tugging`）改为温和交互词（如 `pointing happily / calling out to`）。
   4. **物理性、场景一致性锁与时空逻辑**：
      - **同场戏固定场景锚点（Scene Anchor Lock）**：同一场戏必须在脚本开头先写死 1 段固定 `Scene Anchor` 英文短句（锁定固定房间布局、窗格位置、墙面挂画、餐桌样式与桌布、光源方向），**本场戏每一格提示词原样复用该 `Scene Anchor`**，严禁前一格方木桌无桌布、后一格变圆桌格子布；室内戏必加 `INDOOR ... ONLY, NO outdoor grass or meadow`。
@@ -121,9 +128,9 @@ description: >-
 
 ### 第四步：出图与成片交付（Image Generation & Delivery）
 
-1. **视觉一致性策略**：
-   - 调用 `image-generator` 子智能体逐张（或分批）生成漫画分镜图时，**务必将 `resources/mozai-family-ref.jpg` 作为参考图传入**（若子智能体需要可读路径，先将其复制到对话 Artifact 目录的规范位置或明确传递图像路径），并在提示词中锁定每个墨滴角色的外观特征。
-   - 若用户希望自己用即梦 / Midjourney 出图，则直接提供可直接复制的完整提示词包与排版尺寸指南。
+1. **视觉一致性策略（按出场角色传入独立 5 视图）**：
+   - 调用自定义生图通道 `POST https://790053500.com/v1/images/edits`（`model=gpt-image-2`，Windows PowerShell 使用 `curl.exe`）逐张生成漫画分镜图时，**严格按本格实际出场角色传入对应的独立 5 视图**（`resources/characters/mozai.jpg`、`momei.jpg`、`mopa.jpg`、`moma.jpg`、`grandpa.jpg`、`grandma.jpg`，绝不再使用旧版单张全家福人物卡）；同场第 2 格起同步追加传入本场首张场景基准图，并在提示词中锁定每个墨滴角色的外观特征与相对身高比例。
+   - 若用户希望自己用即梦 / Midjourney 出图，则直接提供可直接复制的完整提示词包、对应角色 5 视图清单与排版尺寸指南。
 2. **文件归档规范**：
    - 在当前工作区下建立单集文件夹：`episodes/EP<编号>_<简短主题>/`
    - 保存 `01_选题与文案.md`、`02_分镜脚本与提示词.md` 以及生成的分镜图片 `panel_01.png` ~ `panel_10.png`（或 `panel_0N.png`，**N ≥ 10**）。
@@ -131,6 +138,6 @@ description: >-
    - **双价值爆款门禁**：必须同时检视“情绪价值（让人感动/极度认同/想转发）”与“实用价值（看完立刻能解决痛点/想收藏）”，凡是自嗨式日记、无观点流水账复述一律淘汰重写。
    - **页数硬门禁**：每篇稿件必须产出 **至少 10 页**（`Panel 1 ~ Panel 10+`）的完整分镜脚本、双语生图提示词及对应成图 `panel_01.png` ~ `panel_10.png+`，严禁偷工减料少于 10 页。
    - **顶部儿童向文案门禁**：每一格生图提示词中必须直接内嵌顶部儿童向中文文案及顶部留白排版指令，且文字清晰不压头饰。
-   - **人物一致性、体型比例与头饰零容忍打回门禁**：全员严格保持**单体连续饱满水滴轮廓（宽圆底向上平滑收尖，严禁任何雪人上下两球堆叠、葫芦束腰、颈部凹陷等与 IP 人物不一致的体态，出现即重绘）**；**视觉体型比例必须严格符合参考图（墨妈/墨爸明显比墨仔高大近一倍，墨仔明显比墨妹高大，严禁出现孩子比大人还大或妹妹比哥哥还大）**；每张图生成后必须逐个核对头饰数量与颜色：**墨仔=2片绿叶（无衣物、不戴眼镜）**；**墨妹=1片绿叶+粉色蝴蝶结+米黄碎花粉边围兜（不戴眼镜）**；**墨爸=3片绿叶+天蓝领带（不戴眼镜）**；**墨妈=1片绿叶+1朵纯白五瓣花+淡粉背带围裙（有花必有叶、花必须纯白、不戴眼镜）**；**墨爷爷=金黄3叶+金丝眼镜+拐杖**；**墨奶奶=金黄芽粉花+金丝眼镜+粉披肩**。**只要发现任意角色体型比例倒挂（如墨仔比妈妈大）、少 1 片叶、多 1 片叶、有花无叶或花朵变色，必须立即对该张图执行局部重绘修复，绝不带瑕疵交付。**
+   - **人物一致性、年龄段身高体型尺度与头饰零容忍打回门禁**：全员严格保持**单体连续饱满水滴轮廓（宽圆底向上平滑收尖，严禁任何雪人上下两球堆叠、葫芦束腰、颈部凹陷等与 IP 人物 5 视图不一致的体态，出现即重绘）**；**年龄段身高与整体体量必须严格符合家庭 6 人尺度梯队（墨爸 100% > 墨爷爷 93% 略矮敦实 > 墨妈 88% > 墨奶奶 84% 略矮圆润 >> 墨仔 52% 六岁儿童到大人腰胸间 > 墨妹 36% 三岁幼童最小约墨仔 2/3），严禁因独立 5 视图等大而把全家画成一样高，更严禁孩子比大人大或妹妹比哥哥大**；每张图生成后必须逐个核对头饰数量、颜色与前后视图细节：**墨仔=2片绿叶（无衣物、不戴眼镜）**；**墨妹=1片绿叶+粉色蝴蝶结+米白彩色波点花边围兜（背面系蝴蝶结、不戴眼镜）**；**墨爸=3片绿叶+天蓝领带及绕颈蓝带（不戴眼镜）**；**墨妈=1朵纯白五瓣黄心花+左右2片绿叶+淡粉正面口袋交叉背带围裙（背面交叉带带方扣、有花必有双叶、花必须纯白、不戴眼镜）**；**墨爷爷=金色双叶（2片金黄叶）+白色浓眉+圆框金丝眼镜+木质拐杖**；**墨奶奶=粉色五瓣小花+两片金黄叶+白色眉毛+圆框金丝眼镜+粉色白色花边针织披肩（带白色珍珠扣）**。**只要发现任意角色身高体量违背年龄段尺度（如大人小孩一样高、墨仔比妈妈大）、少 1 片叶、多 1 片叶、有花无叶、花朵变色或背面服饰错位，必须立即对该张图执行局部重绘修复，绝不带瑕疵交付。**
    - **物理、场景一致性与画幅占比门禁**：同场戏所有分镜复用同一固定 `Scene Anchor`（桌椅、窗位、桌布、光源前后一致）；人物占比控制在 **35%–55%** 留足环境空间（不贴脸占满）；无悬空/穿模，视线朝向与昼夜光线连贯。
    - **安全区门禁**：封面核心主体与文字处于画面中央安全区，避免被公众号/小绿书裁切。
