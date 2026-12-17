@@ -32,7 +32,8 @@ description: >-
 - 角色设定与 3D 视觉锚点：[ip-bible.md](./references/ip-bible.md)
 - 对标赛道爆款方法论与平台规格：[viral-playbook.md](./references/viral-playbook.md)
 - 心理学双引擎创作框架（含 GitHub 叙事杠杆）：[psychology-framework.md](./references/psychology-framework.md)
-- 官方各角色独立 5 视图参考图（**已废弃旧版单张全家福人物卡，出图时严格按本格实际出场角色按需传入对应独立 5 视图**）：
+- **官方最新版纯米白底人物总参考卡（首选主垫图）**：`resources/family_reference.jpg`（纯米白底「墨仔一家」6 人标准年龄段身高比例合影卡，无草地杂背景、天然锁定 6 人真实身高梯队与 3D 亮黑墨滴质感）。
+- 各角色独立 5 视图参考图（用于侧面/背面服饰细节校验，或按本格出场角色裁剪单人正面图合成定制白底垫图）：
   - 墨仔：`resources/characters/mozai.jpg`
   - 墨妹：`resources/characters/momei.jpg`
   - 墨爸：`resources/characters/mopa.jpg`
@@ -124,7 +125,7 @@ description: >-
      - **画面内嵌绘本字幕/气泡**：旁白/金句格在该格底部柔和奶油色绘本字幕条中清晰渲染中文旁白；对话格则在对应说话角色上方留白处加入干净的绘本对话气泡，绝不遮挡五官或头饰。
   2. **单一纯化画风与“独立 5 视图按需垫图 + 同场场景基准锁”（防画风摇摆/防串人/防背面变形）**：
      - **纯化画风锁定**：提示词必须使用统一单一画风 `Uniform soft warm gouache children's picture-book illustration style with clean smooth painterly brushwork, paired with smooth glossy black ink-drop characters strictly matching the provided individual 5-view character reference sheets (front, left 45°, side, right 45°, back) (NO heavy rough crayon or grainy colored-pencil scribbles)`，**严禁混用 `colored-pencil` 等容易导致笔触摇摆的颗粒词**。
-     - **按出场角色按需传入独立 5 视图（Per-Character 5-View Reference）**：彻底弃用旧版单张全家福人物卡；每一格调用 `/v1/images/edits` 时，**只传入本格实际出场角色的独立 5 视图**（`resources/characters/<角色>.jpg`，例如本格只有墨仔和墨妈出场，就只传 `-F "image=@resources/characters/mozai.jpg"` 和 `-F "image=@resources/characters/moma.jpg"`），从源头杜绝无关角色串入，同时确保正面、45°角、侧面、背面（如墨妈交叉背带、墨妹背面蝴蝶结、墨奶奶披肩背面）360° 精准一致。
+     - **纯白底标准参考卡垫图与防串位铁律**：调用 `POST https://790053500.com/v1/images/edits` 垫图时，**首选传入纯米白底标准身高合影卡 `resources/family_reference.jpg`**；若本格仅出场部分角色（如 2–4 人）且需极致防串人，可从 `resources/characters/<角色>.jpg` 独立 5 视图中**仅裁剪本格出场角色的单人正面图，按真实年龄段身高比例横排合成单张纯白底参考图**再通过单字段 `-F "image=@..."` 传入。**严禁把多张完整 5 视图直接堆叠进同一张参考图（会导致画面出现 15–20 个重复墨滴，引发模型注意力过载与配饰串位）**；亦严禁使用旧版带草地背景的全家福。
      - **同场戏场景基准链式垫图（Scene-Ref Chaining）**：同一场戏第 1 张基准图（锁死画风、色温、环境布局、道具与光源）生成确认后，同场后续分镜调用 `/v1/images/edits` 时，在传入**本格出场角色独立 5 视图**的基础上，再追加传入本场基准图 `-F "image=@<本场基准图>"`，并在提示词中声明 `Strictly match BOTH the exact character designs from the provided 5-view character reference sheets (front/side/back) AND the EXACT scene art style, color palette, lighting, environment layout, and props of the last scene reference image`。
      - 反人类化锁定：`ALL characters are cute glossy smooth black ink-drop beings, pure ink-drop characters only, NO human beings`，目标比例 `3:4` 或 `9:16`。
   3. **人物一致性、正向人数锁、体态轮廓锁定与安全词铁律**：
