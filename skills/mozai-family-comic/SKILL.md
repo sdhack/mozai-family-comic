@@ -146,7 +146,11 @@ description: >-
 
 1. **视觉一致性策略（按出场角色传入独立 5 视图）**：
    - 调用自定义生图通道 `POST https://790053500.com/v1/images/edits`（`model=gpt-image-2`，Windows PowerShell 使用 `curl.exe`）逐张生成漫画分镜图时，**严格按本格实际出场角色传入对应的独立 5 视图**（`resources/characters/mozai.jpg`、`momei.jpg`、`mopa.jpg`、`moma.jpg`、`grandpa.jpg`、`grandma.jpg`，绝不再使用旧版单张全家福人物卡）；同场第 2 格起同步追加传入本场首张场景基准图，并在提示词中锁定每个墨滴角色的外观特征与相对身高比例。
-   - **Windows PowerShell 5.1 防坑**：编写批量出图 `.ps1` 脚本时，**严禁在双引号字符串内出现中文弯引号 `“` `”`**（PowerShell 5.1 会将其误解析为字符串定界符导致语法报错），中文引号统一用 `「` `」` 代替。
+   - **Windows PowerShell 5.1 防坑与双分支解析**：编写批量出图 `.ps1` 脚本时，**严禁在双引号字符串内出现中文弯引号 `“` `”`**（PowerShell 5.1 会将其误解析为字符串定界符导致语法报错），中文引号统一用 `「` `」` 代替；解析 API 响应时必须同时兼容 `data[0].b64_json` 与 `data[0].url` 两种返回格式，防止写出空文件。
+   - **防配饰串位、同地平线比例锁与单图精准局部修复（EP014 实战铁律）**：
+     - **单格优先 ≤ 2 人核心对手戏**：使用 6 人合影参考卡垫图时，单格出场 ≥ 3 人极易触发配饰串位（如墨仔串戴墨爸蓝领带/墨妈小粉围裙、墨妹变迷你墨妈），分镜应优先拆分为单格 2 人对手戏，并在墨仔锚点显式加固 `ZERO blue necktie, ZERO pink apron, ZERO bib`，墨妹锚点加固 `ZERO white flower, ZERO pink apron`。
+     - **同地平线站位与绝对身高锁**：多大人同框（如墨爷爷 + 墨妈）必须显式写明 `standing on the SAME horizontal ground line, NEARLY EQUAL ADULT HEIGHT (Grandpa Mo slightly taller than Mo Ma — NEVER draw Grandpa smaller than Mo Ma)`；3 岁墨妹必须显式写明 `VERY TINY, only ~38% of adult height reaching adult's knee/mid-thigh`。
+     - **单图精准局部修复（Single-Image Surgical Edit）**：当某张图整体构图、比例、文字已达标，仅存在 1 处局部缺陷（如单角色串戴领带、少画叶子或上半格人物错位）时，**直接只传该张成品图本身**（不传 6 人全家福）调用 `/v1/images/edits` 并声明 `Keep EVERYTHING 100% IDENTICAL, ONLY make ONE edit`，避免整图重绘引入新串饰。
    - 若用户希望自己用即梦 / Midjourney 出图，则直接提供可直接复制的完整提示词包、对应角色 5 视图清单与排版尺寸指南。
 2. **微信公众号头条封面硬规范（严格 `2.35:1` 大字报融合构图）**：
    - 当用户要求生成公众号封面（`cover.png`）时，**必须输出严格 `2.35:1` 像素比例**（如 `1448×616`、`1536×654` 或 `900×383`），严禁直接交付 `3:2` 或 `16:9` 原图。
