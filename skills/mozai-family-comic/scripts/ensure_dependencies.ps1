@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Ensures all 7 hard-dependency psychology & storytelling skills for mozai-family-comic
+  Ensures all 8 hard-dependency psychology, storytelling & de-AI writing skills for mozai-family-comic
   are installed locally. Automatically clones (via sparse-checkout for monorepos) or
   downloads missing skills from their GitHub repositories.
 #>
@@ -52,6 +52,12 @@ $Dependencies = @(
     RepoUrl = "https://github.com/brycewang-stanford/Awesome-Journal-Skills.git"
     RawUrl  = "https://raw.githubusercontent.com/brycewang-stanford/Awesome-Journal-Skills/main/Developmental-Psychology-Skills/skills/devpsych-study-design/SKILL.md"
     SubPath = "Developmental-Psychology-Skills/skills/devpsych-study-design"
+  },
+  @{
+    Name    = "yunque-deai-zh"
+    RepoUrl = "https://github.com/sdhack/yunque-deai-zh.git"
+    RawUrl  = "https://raw.githubusercontent.com/sdhack/yunque-deai-zh/main/SKILL.md"
+    SubPath = ""
   }
 )
 
