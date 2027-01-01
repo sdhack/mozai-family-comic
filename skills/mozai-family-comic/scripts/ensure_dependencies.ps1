@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Ensures all 8 hard-dependency psychology, storytelling & de-AI writing skills for mozai-family-comic
+  Ensures all 10 hard-dependency copywriting, psychology, storytelling & de-AI writing skills for mozai-family-comic
   are installed locally. Automatically clones (via sparse-checkout for monorepos) or
   downloads missing skills from their GitHub repositories.
 #>
@@ -11,6 +11,18 @@ param(
 $ErrorActionPreference = "Stop"
 
 $Dependencies = @(
+  @{
+    Name    = "viral-director-copywriter"
+    RepoUrl = "https://github.com/sdhack/viral-director-copywriter.git"
+    RawUrl  = "https://raw.githubusercontent.com/sdhack/viral-director-copywriter/main/SKILL.md"
+    SubPath = ""
+  },
+  @{
+    Name    = "product-viral-copy"
+    RepoUrl = "https://github.com/sdhack/product-viral-copy.git"
+    RawUrl  = "https://raw.githubusercontent.com/sdhack/product-viral-copy/main/SKILL.md"
+    SubPath = ""
+  },
   @{
     Name    = "persuasion"
     RepoUrl = "https://github.com/atpaawej/persuasion.git"

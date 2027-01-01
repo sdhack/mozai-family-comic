@@ -16,8 +16,8 @@ description: >-
 >
 > | 强依赖技能 | 本地路径 / 缺失时自动安装地址 | 参与全流程的职责 |
 > | :--- | :--- | :--- |
-> | **`viral-director-copywriter`** | 本地：`C:\Users\Administrator\.gemini\config\skills\viral-director-copywriter\SKILL.md` | **Step 1–2（选题与文案必调）**：高频 CEP 场景 + JTBD 阻力 + 最小内核 + 价值正负转换（`- → +`）+ 4U 标题铁律 + 斯蒂芬·金去 AI 味 5 刀砍 + 事实边界 + 平台算法基因与评论区埋点 |
-> | **`product-viral-copy`** | 本地：`C:\Users\Administrator\.codex\skills\product-viral-copy\SKILL.md` | **Step 1–2（选题与文案必调）**：按“任务→阻碍→可证实变化”选一个改变、分开主张与证据、开头两步推进、先定收尾、多平台分别重写、拒绝套路化反转、读者×制作双向验收与年龄/事实边界 |
+> | **`viral-director-copywriter`** | `https://github.com/sdhack/viral-director-copywriter` | **Step 1–3（凡出文案/选题/标题/分镜文案必调）**：加载 [viral-director-copywriter/SKILL.md](../viral-director-copywriter/SKILL.md)（按需调 `references/frameworks-and-hooks.md`、`references/quotes-words-and-qa.md`、`references/writing-creativity-and-ops.md`），执行高频 CEP 场景 + JTBD 阻力 + 最小内核 + 价值正负转换（`- → +`）+ 4U 标题铁律 + 3 套不同触发器黄金开头 + 斯蒂芬·金去 AI 味 5 刀砍 + 事实边界 + 14 项质检与评论区埋点 |
+> | **`product-viral-copy`** | `https://github.com/sdhack/product-viral-copy` | **Step 1–3（凡出文案/选题/标题/分镜文案必调）**：加载 [product-viral-copy/SKILL.md](../product-viral-copy/SKILL.md)（按需调 `references/strategy.md`、`references/craft.md`、`references/channels.md` 或 `scripts/cards.py`），执行“任务→阻碍→可证实变化”选一个改变、分开主张与证据、开头两步推进、先定收尾、多平台分别重写、拒绝套路化反转、读者×制作双向验收与年龄/事实边界 |
 > | **`persuasion`** | `https://github.com/atpaawej/persuasion` | **Step 1–2**：受众四行心理诊断 → 叙事传输与情绪重构 → **绿灯伦理自检** |
 > | **`child-family-psychology`** | `https://github.com/sdhack/mozai-family-comic` (`skills/child-family-psychology`) | **Step 1–2**：墨仔(6岁)/墨妹(3岁)分龄校准 → 双向亲子翻译 → 育儿心理工具锚定 |
 > | **`viral-hooks`** | `https://github.com/rediumvex/viral-hooks-skill` | **Step 1 & 3**：用 10 大心理学钩子（Stop-Scroll + Retention）打磨标题与封面首图 |
@@ -83,10 +83,11 @@ description: >-
 
 ### 第二步：正文剧本与多平台文案（Story & Copy）
 
-> ✍️ **三技能联动写稿硬门禁（`/zhuque-deai-zh` × `/viral-director-copywriter` × `/product-viral-copy`）**：进入本步（以及任何需要输出标题、剧本对白、导语、多平台正文、小记或互动文案的环节）前，**必须先加载并同时遵循三者规范**：
-> 1. **`/zhuque-deai-zh`**：跟住具体动作与选择、人物接话自然不重复、去掉可平移的泛泛夸奖/机械对仗/空洞段末感悟；公众号与小绿书可编辑正文不用分号、结尾互动至多一问、不自行添加求赞求关注。
-> 2. **`/viral-director-copywriter`**：严守**事实边界**（不编造亲测/专家/排名/绝对疗效）；**反“负面恐惧症”**，做足 **`- → +` 价值负荷正负转换**；执行 **斯蒂芬·金去 AI 味 5 刀砍**（①砍空泛副词换精准动词 ②砍被动语态 ③砍学究术语，禁用赋能/抓手/范式/底层逻辑 ④二稿减重 10% ⑤出声朗读），对白短句 **≤ 20 字/句**，金句全篇只点睛 1–2 次不堆砌；先定**最后 5 秒收口**，严禁“缺乏思想的总结句”。
-> 3. **`/product-viral-copy`**：按 **“任务 → 阻碍 → 可证实变化”** 推进，**开头分两步**（先用可辨认细节抓注意，再给值得继续看的具体赌注/判据并尽早兑现答案）；**分开主张与证据**，回应家长最可能担心的顾虑与**适用娃龄边界**；**多平台必须分别按平台语境重写**（绝不把同一段文案机械粘贴到四个平台）；**内部推演（选书/分析/自检过程）不强行暴露给读者**，直接交付干净可用成稿。
+> ✍️ **三技能强制调用与编辑留档协议（`/viral-director-copywriter` × `/product-viral-copy` × `/zhuque-deai-zh`）**：每次产出任何文案（选题、标题、剧本对白、导语、多平台正文、顶栏儿童向文案、结尾小记、互动埋点或改稿）前，**必须实际调用 `read_file` 加载以下三技能（缺失时先跑 [ensure_dependencies.ps1](./scripts/ensure_dependencies.ps1) 从 GitHub 自动安装），缺一不得交稿**：
+> 1. **`/viral-director-copywriter`**（`https://github.com/sdhack/viral-director-copywriter`）：严守**事实边界**（不编造亲测/专家/排名/绝对疗效）；提炼最小内核与高频 CEP；**反“负面恐惧症”**，做足 **`- → +` 价值负荷正负转换**；产出 3 套不同心理触发器黄金开头与 4U 标题；执行 **斯蒂芬·金去 AI 味 5 刀砍**（①砍空泛副词换精准动词 ②砍被动语态 ③砍学究术语，禁用赋能/抓手/范式/底层逻辑 ④二稿减重 10% ⑤出声朗读），对白短句 **≤ 20 字/句**，金句全篇只点睛 1–2 次不堆砌；先定**最后 5 秒收口**，严禁“缺乏思想的总结句”；交付前内部过 `references/quotes-words-and-qa.md` 14 项质检。
+> 2. **`/product-viral-copy`**（`https://github.com/sdhack/product-viral-copy`）：先选一个改变（原办法卡在哪、新办法会添什么麻烦），按 **“任务 → 阻碍 → 可证实变化”** 推进；**开头分两步**（先用可辨认细节抓注意，再给值得继续看的具体赌注/判据并尽早兑现答案）；**分开主张与证据**，回应家长最可能担心的顾虑与**适用娃龄边界**；**多平台必须分别按平台语境重写**（绝不把同一段文案机械粘贴到四个平台）；需要难题诊断或反查时按需调用 `scripts/cards.py` 取方法卡自检，**内部推演（选书/卡号/分析过程）不外泄给读者**，直接交付干净可用成稿。
+> 3. **`/zhuque-deai-zh`**（`https://github.com/sdhack/yunque-deai-zh`）：跟住具体动作与选择、人物接话自然不重复、去掉可平移的泛泛夸奖/机械对仗/空洞段末感悟；公众号与小绿书可编辑正文不用分号、结尾互动至多一问、不自行添加求赞求关注。
+> - **编辑区调用留档（必写，不进成稿正文）**：在 `01_选题与文案.md` 的编辑留档区写入简短「三技能协同核验」条目，分别写明本篇实际调用并落实了 `viral-director-copywriter`、`product-viral-copy` 与 `zhuque-deai-zh` 的哪项具体动作、以及改稿/自检修正了什么（严禁只挂技能名空走过场）。
 
 围绕选定选题，死磕**情绪价值（让人想转发）**与**实用价值（让人想收藏）**，坚持**育儿正能量与贴近真实生活的强共鸣方向**（从每天真实发生的带娃小事切入，不贩卖焦虑、不刻意制造家庭对立，用温暖、幽默、有边界又有爱的方式化解冲突）。运用**叙事传输（用故事代替说教）**与**情绪重构（先接住痛点再温柔反转）**，撰写**“两步式强钩子开篇 → 旧办法遇阻与情绪冲突放大（`-`） → 温情反转与可证实变化（`+`）+ 可抄作业微动作落地 → 可复述尾声彩蛋”**的完整故事，要求**口语化、有生活烟火气、有明确观点、去 AI 味、不掉书袋、绝不写无观点的自嗨流水账**（心理学与编导原理留在内部构思里，台前只给戳中人心的生活对话与立刻能用的“人话解法”）。
 
@@ -178,7 +179,7 @@ description: >-
 4. **成片强制质检清单（六重门禁）**：
    - **时效复核**：交稿前对照计划发布日期检查季节、节日、校历、热议来源和场景。跨日复用时重新核实，过期则更新起因、标题和标签。
    - **双价值与爆款文案门禁（三技能联合验收）**：必须同时检视“情绪价值（让人感动/极度认同/想转发）”与“实用价值（看完立刻能解决痛点/想收藏）”，并核对：
-     - 已加载并遵循 `/zhuque-deai-zh`、`/viral-director-copywriter` 与 `/product-viral-copy` 完成创作与脱稿去 AI 味自检（斯蒂芬·金 5 刀砍、无空泛副词与学究术语、公众号/小绿书无分号与无提问标题钩子）；
+     - 已实际调用并遵循 `/viral-director-copywriter`（`https://github.com/sdhack/viral-director-copywriter`）、`/product-viral-copy`（`https://github.com/sdhack/product-viral-copy`）与 `/zhuque-deai-zh` 完成创作与脱稿去 AI 味自检（斯蒂芬·金 5 刀砍、无空泛副词与学究术语、公众号/小绿书无分号与无提问标题钩子），且在 `01_选题与文案.md` 编辑区留有「三技能协同核验」实际调用记录；
      - 事实边界与娃龄边界清晰（不虚构专家/数据/绝对效果，不把 6 岁办法硬套到 3 岁全龄）；
      - 具备清晰的“最小内核（起始状态 → 实际动作 → 可读变化）”与 `- → +` 价值负荷正负转换、两步式强钩子、每 2–3 张有转折、1–2 句克制短金句、1–2 个可抄作业干货、多平台分别重写（含公众号手动摘要与小红书评论区埋点）；
      - 通过读者 × 制作双向验收（读者能复述办法、顾虑有回应、墨仔一家专属记忆点突出、无内部推演外泄），凡自嗨式日记、无观点流水账或套路化雷同反转一律淘汰重写。
